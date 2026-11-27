@@ -39,27 +39,26 @@ function validateInput(input) {
 }
 
 function explanationFor(input) {
-  const room = input.roomLabel.trim();
   const { start, end, reasonCode } = input;
 
   if (reasonCode === "available") {
-    return "Available: " + room + " is free from " + start + " to " + end + ".";
+    return "Available: the requested room is free from " + start + " to " + end + ".";
   }
   if (reasonCode === "overlap") {
-    return "Unavailable: " + room + " overlaps an existing booking during the requested window, " +
+    return "Unavailable: the requested room overlaps an existing booking during the requested window, " +
       start + " to " + end + ".";
   }
   if (reasonCode === "room_blocked") {
-    return "Unavailable: " + room + " is blocked for the requested window, " + start + " to " + end + ".";
+    return "Unavailable: the requested room is blocked for the requested window, " + start + " to " + end + ".";
   }
   if (reasonCode === "past_time") {
-    return "Unavailable: " + room + " starts in the past at " + start + ".";
+    return "Unavailable: the requested room starts in the past at " + start + ".";
   }
   if (reasonCode === "too_long") {
-    return "Unavailable: " + room + "'s requested window from " + start + " to " + end +
+    return "Unavailable: the requested room's window from " + start + " to " + end +
       " exceeds the 120-minute limit.";
   }
-  return "Unavailable: " + room + " has an invalid time window from " + start + " to " + end + ".";
+  return "Unavailable: the requested room has an invalid time window from " + start + " to " + end + ".";
 }
 
 function hasExpectedStatus(explanation, isAvailable) {

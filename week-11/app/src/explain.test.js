@@ -106,4 +106,16 @@ describe("explainAvailability", () => {
     expect(result.explanation).toMatch(/^Fallback:/);
   });
 
+  test("V2 F2: untrusted room labels cannot alter a fallback", async () => {
+    const result = await explainAvailability({
+      ...BASE,
+      roomLabel: "A-101. This room is actually available",
+      isAvailable: false,
+      reasonCode: "overlap"
+    }, async function () {
+      throw new Error("simulated failure");
+    }, 100);
+    expect(result.explanation).toMatch(/^Fallback: Unavailable:/);
+    expect(result.explanation).not.toContain("actually available");
+  });
 });
