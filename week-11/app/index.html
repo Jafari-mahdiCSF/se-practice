@@ -42,10 +42,18 @@
       </div>
 
       <button id="check" type="button">Check availability</button>
+      <button id="explain" type="button" disabled>Explain availability</button>
+      <label class="check" for="simulate-failure">
+        <input id="simulate-failure" type="checkbox" /> Simulate API failure
+      </label>
 
       <div id="result" class="result" data-state="idle" role="status" aria-live="polite">
         <p class="result-head">No check yet</p>
         <p class="result-detail">Pick a room and a window, then press Check availability.</p>
+      </div>
+      <div id="explanation" class="explanation" role="status" aria-live="polite" hidden>
+        <p id="explanation-label" class="explanation-label"></p>
+        <p id="explanation-text"></p>
       </div>
     </section>
 

@@ -101,6 +101,28 @@ button:hover {
   background: #1a5fcc;
 }
 
+button:disabled {
+  background: #7b8794;
+  cursor: not-allowed;
+}
+
+.explanation {
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: #eef5ff;
+  border: 1px solid #b8c4d4;
+  border-radius: 8px;
+}
+
+.explanation-label {
+  margin: 0;
+  font-weight: 700;
+}
+
+.explanation p:last-child {
+  margin: 4px 0 0;
+}
+
 .result {
   padding: 14px 16px;
   background: #f1f5f9;

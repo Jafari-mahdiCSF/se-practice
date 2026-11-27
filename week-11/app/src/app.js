@@ -2,6 +2,7 @@
 
 import { ROOMS, SAMPLE_BOOKINGS } from "./data.js";
 import { decideAvailability, clockText } from "./availability.js";
+import { explainAvailability, mockAdapter } from "./explain.js";
 
 const roomSelect = document.getElementById("room");
 const nowInput = document.getElementById("now");
@@ -9,13 +10,19 @@ const startInput = document.getElementById("start");
 const endInput = document.getElementById("end");
 const endOfDayInput = document.getElementById("end-of-day");
 const checkButton = document.getElementById("check");
+const explainButton = document.getElementById("explain");
+const simulateFailureInput = document.getElementById("simulate-failure");
 const resultBox = document.getElementById("result");
+const explanationBox = document.getElementById("explanation");
+const explanationLabel = document.getElementById("explanation-label");
+const explanationText = document.getElementById("explanation-text");
 const roomStatus = document.getElementById("room-status");
 const bookingsList = document.getElementById("bookings");
 const roomLabel = document.getElementById("room-label");
 const dataStatus = document.getElementById("data-status");
 
 let checksThisSession = 0;
+let lastExplanationInput = null;
 
 function currentRoom() {
   return ROOMS.find(function (room) {
@@ -115,9 +122,52 @@ function updateDataStatus() {
 
 checkButton.addEventListener("click", function () {
   checksThisSession += 1;
-  showDecision(decideAvailability(readRequest()));
+  const request = readRequest();
+  const decision = decideAvailability(request);
+  showDecision(decision);
+  lastExplanationInput = {
+    roomLabel: request.room.name,
+    start: request.startText,
+    end: request.endText,
+    isAvailable: decision.available,
+    reasonCode: decision.reasonCode
+  };
+  explainButton.disabled = decision.reasonCode === "invalid_time";
+  explanationBox.hidden = true;
   updateDataStatus();
 });
+
+explainButton.addEventListener("click", async function () {
+  if (!lastExplanationInput) {
+    return;
+  }
+  explainButton.disabled = true;
+  const adapter = simulateFailureInput.checked
+    ? async function () { throw new Error("Simulated adapter failure."); }
+    : mockAdapter;
+  try {
+    const result = await explainAvailability(lastExplanationInput, adapter, 1200);
+    const usedFallback = result.explanation.startsWith("Fallback:");
+    explanationLabel.textContent = usedFallback
+      ? "Generated fallback, not a booking decision"
+      : "Generated explanation (mock), not a booking decision";
+    explanationText.textContent = result.explanation;
+    explanationBox.hidden = false;
+  } finally {
+    explainButton.disabled = lastExplanationInput.reasonCode === "invalid_time";
+  }
+});
+
+for (const input of [roomSelect, nowInput, startInput, endInput, endOfDayInput]) {
+  input.addEventListener("input", invalidateExplanation);
+  input.addEventListener("change", invalidateExplanation);
+}
+
+function invalidateExplanation() {
+  lastExplanationInput = null;
+  explainButton.disabled = true;
+  explanationBox.hidden = true;
+}
 
 roomSelect.addEventListener("change", function () {
   renderBookings();
