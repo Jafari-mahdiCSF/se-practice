@@ -86,7 +86,7 @@ function validOutput(output, input) {
   if (times.some((time) => time !== input.start && time !== input.end)) {
     return false;
   }
-  return true;
+  return explanation === explanationFor(input);
 }
 
 function fallback(input) {

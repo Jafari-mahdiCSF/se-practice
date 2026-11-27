@@ -92,4 +92,18 @@ describe("explainAvailability", () => {
     expect(result.explanation).toMatch(/^Fallback:/);
     expect(result.explanation).toMatch(/Available/);
   });
+
+  test("V1 F2: unsupported model claims are rejected into the fallback", async () => {
+    const result = await explainAvailability({
+      ...BASE,
+      isAvailable: false,
+      reasonCode: "overlap"
+    }, async function () {
+      return {
+        explanation: "Unavailable: A-101 overlaps an existing booking because Professor Smith cancelled the event."
+      };
+    }, 100);
+    expect(result.explanation).toMatch(/^Fallback:/);
+  });
+
 });
