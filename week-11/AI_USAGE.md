@@ -6,10 +6,11 @@ including anything an AI tool produced.
 
 | Tool | Exact model / plan | Used for | Which files it touched |
 | --- | --- | --- | --- |
-| Copilot SDK in VS Code | not displayed | Implemented the deterministic reason code, mock adapter, timeout, fallback, UI, and tests (Task 3). | `week-11/app/src/booking.js`, `availability.js`, `explain.js`, `explain.test.js`, `app.js`, `src/index.html`, root `index.html`, `styles.css` |
-| Copilot SDK in VS Code | not displayed | The three fresh-chat prompt comparison (Task 4) was not run. | none |
-| Copilot SDK in VS Code | not displayed | Read-only review of the diff, README, AGENTS.md, tests, and criteria (Task 6). | none during review |
-| Copilot SDK in VS Code | not displayed | Implemented the V1 and V2 fixes and regression tests (Task 7). | `week-11/app/src/explain.js`, `week-11/app/src/explain.test.js` |
+| Copilot SDK in VS Code | GPT luna 5.6 | Implemented the deterministic reason code, mock adapter, timeout, fallback, UI, and tests (Task 3). | `week-11/app/src/booking.js`, `availability.js`, `explain.js`, `explain.test.js`, `app.js`, `src/index.html`, root `index.html`, `styles.css` |
+| Copilot SDK in VS Code | GPT luna 5.6 | The three fresh-chat prompt comparison (Task 4) was not run. | none |
+| Copilot SDK in VS Code | GPT luna 5.6 | Read-only review of the diff, README, AGENTS.md, tests, and criteria (Task 6). | none during review |
+| Copilot SDK in VS Code | GPT luna 5.6 | Implemented the V1 and V2 fixes and regression tests (Task 7). | `week-11/app/src/explain.js`, `week-11/app/src/explain.test.js` |
+| Copilot SDK in VS Code | GPT luna 5.6 | Drafted a reflection for the student to review and rewrite in their own voice. | `week-11/lab-report.md` §10 |
 
 **Every file the assistant changed in Task 3 was reviewed by me before I accepted it (§4.2):** no — the student still needs to inspect and confirm the file decisions.
 

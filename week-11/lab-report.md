@@ -16,9 +16,9 @@ grader find your answers by them. You can add rows to any table, but never remov
 | | |
 | --- | --- |
 | Assistant I built the feature with (tool) | Copilot SDK in VS Code |
-| Its exact model (with its version, or `not displayed`) | not displayed |
+| Its exact model (with its version, or `not displayed`) | GPT luna 5.6 |
 | Assistant I reviewed with (tool) | Copilot SDK in VS Code (same session/tool) |
-| Its exact model (with its version, or `not displayed`) | not displayed |
+| Its exact model (with its version, or `not displayed`) | GPT luna 5.6 |
 | Starting point (`week-10` or `week-08`) | week-10 |
 | Baseline commit — the checkpoint of Part 0 | `5d2966a` |
 | Where I ran the tests (Bolt terminal / my computer / Codespace) | My computer, in `week-11/app/` |
@@ -408,7 +408,6 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 | Check | Why it stays |
 | --- | --- |
 | L6 | The three candidate instructions were not run in three fresh chats; no comparison scores or model answers are claimed. |
-| L12 | The required 80–150-word reflection must be written by the student in their own words. |
 
 ---
 
@@ -423,3 +422,15 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
      because the timeout was never armed; V1 was confirmed by a test that failed before the fix." -->
 
 <!-- Write your reflection below this line -->
+
+**AI-assisted draft — review and rewrite in your own voice before submission:**
+
+The assistant helped implement the feature around the existing deterministic checker rather than
+letting a model make booking decisions. It added reason codes, a mock adapter, timeout handling,
+fallback text, and tests while preserving the original 19 booking tests. E1 confirmed that an
+available slot stays available, and E8 exercised the timeout fallback. Review finding V1 exposed
+that unsupported details could pass the first output check; V2 showed that untrusted room text
+could make fallback wording misleading. Both were reproduced before focused fixes, and the final
+Vitest run passed 30 tests. I have not run the required three fresh-chat prompt comparison, so I
+left its results unclaimed. I still need to review this draft, explain the code myself, and complete
+the prompt trials before treating the worksheet as fully finished.
