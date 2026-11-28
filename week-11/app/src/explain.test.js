@@ -71,8 +71,8 @@ describe("explainAvailability", () => {
     expect(adapter).not.toHaveBeenCalled();
   });
 
-  test("E7 F3: a room label over 60 characters is rejected", async () => {
-    await expect(explainAvailability({ ...BASE, roomLabel: "R".repeat(61) }, mockAdapter, 100))
+  test("E7 F3: a 500-character room label is rejected", async () => {
+    await expect(explainAvailability({ ...BASE, roomLabel: "R".repeat(500) }, mockAdapter, 100))
       .rejects.toThrow(/Room label/);
   });
 

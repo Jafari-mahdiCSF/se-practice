@@ -1,6 +1,7 @@
 export const SYSTEM_INSTRUCTION =
-  "Explain only the supplied room, requested times, availability status, and reason. " +
-  "Do not invent booking details, add times, or change the status. Return one short explanation.";
+  "Use only roomLabel, start, end, isAvailable, and reasonCode. Never invent a booking, cause, person, " +
+  "time, or date, and never change the status. Reply in at most two short sentences as JSON with one " +
+  "explanation string.";
 
 const REASON_CODES = new Set([
   "available",
