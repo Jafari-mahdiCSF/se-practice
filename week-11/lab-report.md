@@ -183,19 +183,19 @@ C: Turn the provided decision into a student-friendly explanation using only sup
 The same three JSON inputs (`available`, `overlap`, `room_blocked`), sent after each prompt in a fresh
 chat, and the answers, unedited:
 
+```text
 Status: NOT RUN. I did not send these three inputs after each instruction in three fresh chats, so
 there are no model answers to paste unedited and no factual response scores. The examples below are
 the intended inputs only, not generated outputs; they keep the room and times consistent between
 prompt trials and vary the deterministic reason code. I will not invent answers to make the worksheet
 appear complete. The input cases are:
 
-```json
 {"roomLabel":"A-101","start":"11:00","end":"12:00","isAvailable":true,"reasonCode":"available"}
 {"roomLabel":"A-101","start":"10:30","end":"11:30","isAvailable":false,"reasonCode":"overlap"}
 {"roomLabel":"B-214","start":"11:00","end":"12:00","isAvailable":false,"reasonCode":"room_blocked"}
-```
 
 No answers are invented or attributed to a model.
+```
 
 ### 5.3 The comparison
 
