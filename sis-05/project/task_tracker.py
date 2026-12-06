@@ -5,6 +5,10 @@ import json
 from pathlib import Path
 
 
+class TaskDataError(ValueError):
+    """Raised when the persisted task data cannot be read safely."""
+
+
 def load_tasks(path):
     """Load tasks, returning an empty list when no file exists."""
     path = Path(path)
@@ -12,8 +16,8 @@ def load_tasks(path):
         return []
     try:
         return json.loads(path.read_text(encoding="utf-8"))
-    except json.JSONDecodeError:
-        return []
+    except json.JSONDecodeError as error:
+        raise TaskDataError("Invalid task data in %s" % path) from error
 
 
 def save_tasks(path, tasks):

@@ -7,6 +7,19 @@ from task_tracker import add_task, complete_task, load_tasks, save_tasks
 
 
 class TaskTrackerTests(unittest.TestCase):
+    def test_R2_preserves_corrupt_file_instead_of_loading_empty_state(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "tasks.json"
+            original = "{"
+            path.write_text(original, encoding="utf-8")
+
+            with self.assertRaises(ValueError):
+                tasks = load_tasks(path)
+                add_task(tasks, "Recovery task")
+                save_tasks(path, tasks)
+
+            self.assertEqual(path.read_text(encoding="utf-8"), original)
+
     def test_R1_rejects_empty_or_whitespace_title_without_mutating_tasks(self):
         for title in ("", "   "):
             with self.subTest(title=repr(title)):
