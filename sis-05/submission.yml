@@ -36,7 +36,7 @@ checker:
   pass: 23
   fail: 0
   error: 0
-  commit: "6d2dde9"
+  commit: "95f43a7"
   known_fails: []
 
 review_findings:
