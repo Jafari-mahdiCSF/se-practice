@@ -7,6 +7,14 @@ from task_tracker import add_task, complete_task, load_tasks, save_tasks
 
 
 class TaskTrackerTests(unittest.TestCase):
+    def test_R1_rejects_empty_or_whitespace_title_without_mutating_tasks(self):
+        for title in ("", "   "):
+            with self.subTest(title=repr(title)):
+                tasks = []
+                with self.assertRaises(ValueError):
+                    add_task(tasks, title)
+                self.assertEqual(tasks, [])
+
     def test_add_and_complete_task(self):
         tasks = []
         added = add_task(tasks, "Write report")

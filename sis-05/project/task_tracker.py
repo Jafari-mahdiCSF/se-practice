@@ -23,7 +23,9 @@ def save_tasks(path, tasks):
 
 def add_task(tasks, title):
     """Append a task and return it."""
-    task = {"id": len(tasks) + 1, "title": title, "done": False}
+    if not isinstance(title, str) or not title.strip():
+        raise ValueError("Task title must not be empty")
+    task = {"id": len(tasks) + 1, "title": title.strip(), "done": False}
     tasks.append(task)
     return task
 
