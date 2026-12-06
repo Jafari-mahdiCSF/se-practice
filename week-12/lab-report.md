@@ -1,8 +1,8 @@
 # Week 12 — Lab report
 
-**Name:**
-**Group:**
-**Date:**
+**Name:** Withheld; Week 12 instructions prohibit real personal data.<br>
+**Group:** Withheld; Week 12 instructions prohibit real personal data.<br>
+**Date:** 2026-12-06
 
 Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
 grader find your answers by them. You can add rows to any table, but never remove its header.
@@ -13,13 +13,13 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 | | |
 | --- | --- |
-| Starting point (`week-11`, `week-10`, `week-08` or `new`) | |
-| Baseline commit — Part 1, step 5 | |
-| Code-based stack (language, framework, test runner) | |
-| Low-code builder | |
-| Assistant (tool) | |
-| Its exact model (with its version, or `not displayed`) | |
-| Where the code build ran (Bolt.new / my computer / Codespace) | |
+| Starting point (`week-11`, `week-10`, `week-08` or `new`) | week-11 |
+| Baseline commit — Part 1, step 5 | `29c0f4c` |
+| Code-based stack (language, framework, test runner) | Plain JavaScript ES modules, HTML/CSS, Vitest 5.1.0; no UI framework. |
+| Low-code builder | Google Sheets (planned; free personal plan, account sign-in still needed before the build). |
+| Assistant (tool) | Copilot SDK in VS Code |
+| Its exact model (with its version, or `not displayed`) | not displayed |
+| Where the code build ran (Bolt.new / my computer / Codespace) | My Windows computer; Python HTTP server for local preview and npm/Vitest for tests. |
 
 ---
 
@@ -29,23 +29,34 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 | | |
 | --- | --- |
-| Current version (commit hash) | |
-| The availability function (file and name) | |
-| The booking data the page holds now | |
-| The behaviour I expect, in one sentence | |
+| Current version (commit hash) | Frozen copy: `29c0f4c`; source Week 11 app commit: `8e57699`. |
+| The availability function (file and name) | `app/src/availability.js`, `decideAvailability()`; it delegates the deterministic reason code to `app/src/booking.js`, `availabilityReason()`. |
+| The booking data the page holds now | A-101 has B1 10:00–11:00; C-305 has 13:00–14:00; B-214 is marked blocked. A-101 does not yet have B2 14:00–15:00. |
+| The behaviour I expect, in one sentence | The Week 11 page checks a selected room and start/end time against sample bookings and the current browser time, without changing bookings. |
 
 ### 2.2 The existing checks
 
 The command you ran and its **real** output, before any change. A project with no checks yet: write
 `none:` and why, in the block.
 
+Command: `npm ci`, then `npx vitest run` (both run on the frozen baseline; `npm ci` added 35 packages
+and reported 0 vulnerabilities).
+
 ```text
-(paste here)
+RUN  v5.1.0 C:/week12-baseline-check
+
+ Test Files  2 passed (2)
+      Tests  30 passed (30)
+   Start at  23:23:47
+   Duration  219ms (transform 51%, import 23%, tests 16%, worker 10%)
 ```
 
 ### 2.3 The baseline screenshot
 
-<!-- What evidence/baseline.png shows. Write below this line -->
+`evidence/baseline.png` shows the unchanged Week 11 checker at desktop width before any code changes:
+room selection, current-time field populated from the browser clock, separate start/end fields, the
+old explain/failure-simulation controls, and the sample bookings. It shows one A-101 booking, not
+the Week 12 contract's B1/B2 data.
 
 ---
 
@@ -53,7 +64,9 @@ The command you ran and its **real** output, before any change. A project with n
 
 ### 3.1 The user story
 
-<!-- One story both builds share: As a ..., I want ..., so that ... -->
+As a student, I want to enter a future start and duration for fictional Room A-101 and see a clear
+availability decision and reason, so that I can choose a free interval without changing existing
+bookings.
 
 ### 3.2 SC1–SC6, for both builds
 
@@ -61,25 +74,25 @@ How each build will **show** the criterion: the field, the message, the rule.
 
 | ID | Criterion (the deck's) | Code-based build | Low-code build |
 | --- | --- | --- | --- |
-| SC1 | Start time must be in the future. | | |
-| SC2 | Duration must be greater than zero and at most 120 minutes. | | |
-| SC3 | Overlapping bookings are unavailable. | | |
-| SC4 | Blocked room is unavailable. | | |
-| SC5 | Display a clear decision without changing existing bookings. | | |
-| SC6 | Invalid input receives understandable feedback. | | |
+| SC1 | Start time must be in the future. | `start` and `now` time inputs; reject start <= now with `past_time`. | Start/now time cells; formula returns `past_time` when start <= now. |
+| SC2 | Duration must be greater than zero and at most 120 minutes. | Whole-minute `durationMinutes`; invalid nonpositive/nonwhole/end-after-24:00 is `invalid_time`, >120 is `too_long`. | Duration cell with the same checks and reason-code order. |
+| SC3 | Overlapping bookings are unavailable. | Fixed B1/B2; overlap uses start < booking.end and end > booking.start. | Fixed booking rows and equivalent overlap formula. |
+| SC4 | Blocked room is unavailable. | `roomBlocked` yes/no checkbox, checked after time/length validation. | Yes/no dropdown cell, checked at the same point in the workflow. |
+| SC5 | Display a clear decision without changing existing bookings. | Render `isAvailable`, `reasonCode`, `message`; bookings remain read-only. | Formula output cells; booking rows are fixed inputs, not written by formulas. |
+| SC6 | Invalid input receives understandable feedback. | Show validation result with reason code and human-readable message. | Formula outputs the same reason code and explanatory message. |
 
 ### 3.3 Inputs and outputs
 
 | Field | Type and allowed values | Code-based control or value | Low-code control or value |
 | --- | --- | --- | --- |
-| `start` | | | |
-| `durationMinutes` | | | |
-| `roomBlocked` | | | |
-| `now` | | | |
-| `bookings` | | | |
-| `isAvailable` | | | |
-| `reasonCode` | | | |
-| `message` | | | |
+| `start` | Input: `HH:MM`, same day. | `<input type="time" id="start">`. | Planned `Checker!B2`, time cell with validation. |
+| `durationMinutes` | Input: whole-number minutes. | `<input type="number" id="duration" step="1">`. | Planned `Checker!B3`, numeric cell. |
+| `roomBlocked` | Input: yes / no. | `<input type="checkbox" id="blocked">`. | Planned `Checker!B4`, yes/no dropdown. |
+| `now` | Input: `HH:MM`; 09:00 for the tests. | `<input type="time" id="now" value="09:00">`. | Planned `Checker!B5`, time cell initialized to 09:00. |
+| `bookings` | Fixed input: B1 10:00–11:00, B2 14:00–15:00; never mutated. | `src/data.js`, minutes-from-midnight records. | Planned fixed rows `Bookings!A2:C3`; formulas only read them. |
+| `isAvailable` | Output: boolean. | Result object property and visible output. | Planned `Checker!B7`, formula comparing `reasonCode` with `available`. |
+| `reasonCode` | Output: one of the six exact contract strings. | `availabilityReason()` return value. | Planned `Checker!B8`, ordered formula result. |
+| `message` | Output: clear sentence for the student. | `decideAvailability()` result detail rendered as text. | Planned `Checker!B9`, message formula based on B8 and inputs. |
 
 ---
 
@@ -176,14 +189,14 @@ One row per requirement it could not meet, and what you did instead. If it met t
 
 | ID | Input | Expected | Code-based observed | Code verdict | Low-code observed | Low-code verdict |
 | --- | --- | --- | --- | --- | --- | --- |
-| T1 | | | | | | |
-| T2 | | | | | | |
-| T3 | | | | | | |
-| T4 | | | | | | |
-| T5 | | | | | | |
-| T6 | | | | | | |
-| T7 | | | | | | |
-| T8 | | | | | | |
+| T1 | 11:30, 60 min | Available · `available` | | | | |
+| T2 | 10:30, 60 min | Unavailable · `overlap` | | | | |
+| T3 | 11:30, 60 min, blocked=yes | Unavailable · `room_blocked` | | | | |
+| T4 | 11:30, 0 min | Validation error · `invalid_time` | | | | |
+| T5 | 11:30, 121 min | Validation error · `too_long` | | | | |
+| T6 | 08:00, 30 min | Validation error · `past_time` | | | | |
+| T7 | 13:00, 60 min | Available · `available` | | | | |
+| T8 | After T1–T7 | Bookings remain exactly B1 and B2 · `unchanged` | | | | |
 
 ---
 
