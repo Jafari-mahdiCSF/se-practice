@@ -1,12 +1,6 @@
-/* Fictional sample data. Nothing here comes from a server, and nothing here is written by the page. */
+export const ROOM = Object.freeze({ id: "a101", name: "A-101" });
 
-export const ROOMS = [
-  { id: "a101", name: "A-101 \u00b7 Lecture Hall", blocked: false, note: "" },
-  { id: "b214", name: "B-214 \u00b7 Study Room", blocked: true, note: "maintenance until 20 October" },
-  { id: "c305", name: "C-305 \u00b7 Computer Lab", blocked: false, note: "" }
-];
-
-export const SAMPLE_BOOKINGS = [
-  { roomId: "a101", start: 600, end: 660 },
-  { roomId: "c305", start: 780, end: 840 }
-];
+export const SAMPLE_BOOKINGS = Object.freeze([
+  Object.freeze({ label: "B1", start: 600, end: 660 }),
+  Object.freeze({ label: "B2", start: 840, end: 900 })
+]);
