@@ -263,6 +263,8 @@ The low-code T1-T8 verdicts are all `NOT RUN`, not PASS or SIMULATED.
 ### 7.1 Minutes per phase
 
 Whole-minute phase values were not recorded at the time. No retrospective estimates are presented.
+A single value, `60`, was later supplied without a phase/build breakdown or measurement context; it
+is not assigned to a phase or represented as a measured result.
 
 | Phase | Code-based | Low-code |
 | --- | --- | --- |
