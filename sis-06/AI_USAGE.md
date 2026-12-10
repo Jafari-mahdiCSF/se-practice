@@ -6,33 +6,32 @@ including anything an AI tool produced.
 
 | Tool | Exact model / plan | Used for | Which files it touched |
 | --- | --- | --- | --- |
-| | | code-based implementation (Task 2) | |
-| | | read-only code review (Task 5) | none — "do not modify files" |
-| | | | |
+| Copilot SDK in VS Code | not displayed | code implementation, tests, documentation and Sheets formula setup | `code/`, `tests/`, `report.md`, `lowcode/README.md`; private Google Sheet |
+| Copilot SDK in VS Code, read-only `code-review` agent | not displayed | read-only code review (Task 5) | none — "do not modify files" |
+| Copilot SDK in VS Code browser tools | not displayed | entered fictional cases/formulas and captured actual UI evidence | private Google Sheet and `evidence/` screenshots |
 
-**The low-code platform's built-in AI:** not used / used for:
-<!-- Say what it generated, and what you changed afterwards. -->
+**The low-code platform's built-in AI:** not used.
 
 **The code review ran in a mode where the assistant could not modify files, and `git status`
-showed no change afterwards:** yes / no
+showed no change afterwards:** yes
 
-**Every finding in report.md §6.2 was labelled after I opened the file or ran the case myself:** yes / no
+**Every finding in report.md §6.2 was labelled after I opened the file or ran the case myself:** yes
 
-**The eight test cases in report.md §5 were written before I built either version:** yes / no
+**The eight test cases in report.md §5 were written before I built either version:** yes
 
-**No simulated or mocked result is counted as PASS:** yes / no
+**No simulated or mocked result is counted as PASS:** yes
 
-**I tested only my own application, on my own machine or my own free account:** yes / no
+**I tested only my own application, on my own machine or my own free account:** yes
 
 **The acceptance criteria, the labels, the verdicts, the threat model, the selection, the decision
-and the reflection are my own judgement, written by me:** yes / no
+and the reflection are my own judgement, written by me:** no — the student selected low-code and Ready with conditions and supplied the reflection; the 8.3 rationale remains incomplete, and the next-improvement suggestion was AI-drafted.
 
-**Every output in report.md was pasted from a real run, unedited:** yes / no
+**Every output in report.md was pasted from a real run, unedited:** no — §5 observations are transcribed summaries; exact snippets from focused Node runs and the read-only agent response are included where shown.
 
-**No real credentials, payment details, student records or personal data are anywhere in `sis-06/`:** yes / no
+**No real credentials, payment details, student records or personal data are anywhere in `sis-06/`:** yes — no such data is used as app/test input; the author's name appears in the report header.
 
 **Anything I accepted from the AI without fully understanding it:**
-<!-- Name the file and the part. An honest entry here costs far less than a blank one that turns out to be untrue. -->
+The next-improvement suggestion in `report.md` §10 was drafted by the assistant; the student should replace it if it is not their own priority.
 
-Signed: <your name>
-Date:
+Signed: pending student sign-off
+Date: 2026-12-10
