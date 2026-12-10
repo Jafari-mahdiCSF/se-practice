@@ -37,3 +37,10 @@ for (const testCase of cases) {
 test("malformed null input is reported instead of throwing", () => {
   assert.equal(validateSeatRequest(null).result.status, "INVALID_INPUT");
 });
+
+test("T2 singular request uses the same clear seat wording", () => {
+  assert.equal(
+    run({ capacity: 1, registered: 0, requested: 1 }).message,
+    "Accepted: 1 seat. Remaining after request: 0."
+  );
+});
