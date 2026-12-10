@@ -80,6 +80,23 @@ describe("Week 12 contract T1-T8", () => {
   });
 });
 
+describe("duration feedback boundaries", () => {
+  test("C3: 121 minutes remains too_long and explains the limit", () => {
+    const decision = check("11:30", "121");
+    expect(decision.reasonCode).toBe("too_long");
+    expect(decision.message).toBe(
+      "121 minutes is too long: a booking can last at most 120 minutes. Choose 120 or less."
+    );
+  });
+
+  test("C2: exactly 120 minutes remains available", () => {
+    expect(check("11:30", "120")).toMatchObject({
+      isAvailable: true,
+      reasonCode: "available"
+    });
+  });
+});
+
 describe("input boundaries", () => {
   test("rejects fractional duration and a request that ends after 24:00", () => {
     expect(check("11:30", "30.5").reasonCode).toBe("invalid_time");
