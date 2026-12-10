@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Smart Campus - Room Availability</title>
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <main class="page">
+    <header class="page-head">
+      <h1>Smart Campus &mdash; Room Availability</h1>
+      <p class="lede">Check a fictional time in <span id="room-name"></span>. This checker does not
+        create or save bookings.</p>
+    </header>
+
+    <section class="panel" aria-labelledby="check-title">
+      <h2 id="check-title">Check a time</h2>
+      <div class="times">
+        <div class="field">
+          <label for="start">Start time</label>
+          <input id="start" type="time" value="11:30" required />
+        </div>
+        <div class="field">
+          <label for="duration">Duration (whole minutes)</label>
+          <input id="duration" type="number" step="1" value="60" required />
+        </div>
+        <div class="field">
+          <label for="now">Current time</label>
+          <input id="now" type="time" value="09:00" required />
+        </div>
+      </div>
+
+      <label class="check" for="blocked">
+        <input id="blocked" type="checkbox" /> Room A-101 is blocked
+      </label>
+      <button id="check" type="button">Check availability</button>
+
+      <div id="result" class="result" data-state="idle" role="status" aria-live="polite">
+        <p id="result-head" class="result-head">No check yet</p>
+        <p id="reason-code" class="reason-code">Reason code: —</p>
+        <p id="result-message" class="result-detail">Enter a time and duration, then check availability.</p>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="bookings-title">
+      <h2 id="bookings-title">Fixed bookings for <span id="room-name-bookings">A-101</span></h2>
+      <ul id="bookings" class="bookings"></ul>
+      <p class="hint">These fictional bookings are read-only and remain unchanged by every check.</p>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
