@@ -359,6 +359,8 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 Checker note: A1 reports PASS because the baseline's existing T5 test places “over 120” near the 121/too_long assertion. That static match does not prove the new message assertion is on `week-13`; the C3 exact-message test is in the unmerged feature branch and in `evidence/fix.diff`.
 
+`python tests/validate_submission.py` reports 13 PASS and 1 FAIL (D12): the classmate reviewer username and the reciprocal PR URL are unavailable because I have no partner. The reviewer's identity and review were not invented.
+
 ---
 
 ## 10. Reflection
