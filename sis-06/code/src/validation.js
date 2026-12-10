@@ -7,13 +7,17 @@ const invalidInput = () => ({
 });
 
 export function validateSeatRequest(raw) {
+  if (raw === null || typeof raw !== "object" || Array.isArray(raw)) {
+    return invalidInput();
+  }
+
   const values = [raw.capacity, raw.registered, raw.requested];
   if (values.some((value) => value === undefined || String(value).trim() === "")) {
     return invalidInput();
   }
 
   const [capacity, registered, requested] = values.map(Number);
-  if (values.some((value, index) => !Number.isFinite([capacity, registered, requested][index]))) {
+  if (![capacity, registered, requested].every(Number.isSafeInteger)) {
     return invalidInput();
   }
 

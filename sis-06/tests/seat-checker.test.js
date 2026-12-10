@@ -15,12 +15,14 @@ for (const testCase of cases) {
   test(`${testCase.id} ${testCase.category} seat request`, () => {
     if (testCase.category === "repeated") {
       const input = { ...testCase.input };
-      const first = run(input);
-      const second = run(input);
+      const results = Array.from({ length: testCase.repetitions }, () => run(input));
 
-      assert.deepEqual(first, second);
-      assert.equal(first.status, testCase.expected.each.status);
-      assert.equal(first.remainingAfter, testCase.expected.each.remainingAfter);
+      assert.ok(results.length > 0);
+      for (const result of results) {
+        for (const [key, expected] of Object.entries(testCase.expected.each)) {
+          assert.equal(result[key], expected, `${key} mismatch in repeated ${testCase.id}`);
+        }
+      }
       assert.equal(input.registered, testCase.expected.registeredAfterChecks);
       return;
     }
@@ -31,3 +33,7 @@ for (const testCase of cases) {
     }
   });
 }
+
+test("malformed null input is reported instead of throwing", () => {
+  assert.equal(validateSeatRequest(null).result.status, "INVALID_INPUT");
+});
