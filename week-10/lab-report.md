@@ -95,9 +95,10 @@ findings from inspection, not assumptions about a deployed system.
 
 Where it ran, and how you made sure it could not edit:
 
-Copilot in VS Code reviewed the workspace files in this conversation. I asked for a
-read-only review and made no file edits during it; `git status --short -- week-10/app`
-and `git diff --name-only -- week-10/app` were empty. I separately ran a read-only Node
+Copilot in VS Code reviewed the workspace files in this conversation. I requested a
+read-only review and made no file edits during it, but the session did not technically
+disable editing tools. I verified `git status --short -- week-10/app` and
+`git diff --name-only -- week-10/app` were empty. I separately ran a read-only Node
 invocation to check the missing-room case.
 
 What you sent, exactly (the deck's prompt):
@@ -154,7 +155,7 @@ inspected** is what you opened or ran yourself. **Label:** `confirmed`, `plausib
 | 3 | Week 08 specifies one room, while the app has a three-room catalog. | Scope/correctness | `Week_08/week-08/README.md` and `app/src/data.js` | confirmed | README says “Use one room”; `ROOMS` contains three entries. |
 | 4 | Availability and its explanation both implement overlap logic. | Maintainability | Compared `app/src/booking.js:canBook` with `app/src/availability.js:decideAvailability` | confirmed | Both contain the strict overlap predicate, creating a drift risk. |
 | 5 | The playbook asks for real KBTU data despite the fictional-data constraint. | Privacy/scope | Inspected `app/AGENTS.md`, the Week 08 README, and `app/src/data.js` | confirmed | The playbook asks for real names/timetable; the brief and source require fictional data. |
-| 6 | The app's catalog has three room records although Week 08 says to use one. | Scope | Inspected `Week_08/week-08/README.md` and `app/src/data.js` | confirmed | The README says “Use one room”; `ROOMS` contains three entries. |
+| 6 | The app's catalog has three room records although Week 08 says to use one. | Correctness/scope | Inspected `Week_08/week-08/README.md` and `app/src/data.js` | confirmed | The README says “Use one room”; `ROOMS` contains three entries. |
 
 ---
 
@@ -303,23 +304,51 @@ index b786d88..a46dbad 100644
 
 ### 7.1 The regression test fails before the mitigation
 
-The risk it covers: **R?**. The real run, with the new test failing:
+The risk it covers: **R2**. The real run, with the new test failing:
 
 ```text
-(paste here)
+> smart-campus-availability@0.0.0 test
+> vitest run
+
+
+ RUN  v5.1.0 C:/Users/mahdi/OneDrive/Desktop/se-practice-remote-check/week-10/app
+
+ ❯ src/booking.test.js (20 tests | 1 failed) 12ms
+   ❯ canBook (20)
+     × R2 Reliability: a missing room returns an unavailable result 6ms
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/booking.test.js > canBook > R2 Reliability: a missing room returns an unavailable result
+TypeError: Cannot read properties of undefined (reading 'blocked')
+ ❯ decideAvailability src/availability.js:76:19
+     74|     end: end,
+     75|     now: now,
+     76|     blocked: room.blocked,
+       |                   ^
+     77|     bookings: roomBookings
+     78|   });
+ ❯ src/booking.test.js:16:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 19 passed (20)
+   Start at  13:38:40
+   Duration  254ms (transform 52ms, import 23%, tests 16%, worker 9%)
 ```
 
 ### 7.2 The manual UI check
 
 | View | Width | What I checked | Result | Screenshot |
 | --- | --- | --- | --- | --- |
-| Desktop | | | | `evidence/ui-desktop.png` |
-| Mobile | | | | `evidence/ui-mobile.png` |
+| Desktop | 1280 × 900 | One fictional room; set now=09:00 and check 11:00–12:00; Available and the existing 10:00–11:00 booking were visible. | pass | `evidence/ui-desktop.png` |
+| Mobile | 390 × 844 | Repeated the same check and confirmed the selected room/result; measured viewport width 390 and document width 375 (no horizontal overflow). | pass | `evidence/ui-mobile.png` |
 
 ### 7.3 Tests and checks I did not run
 
 <!-- Name each one and why. "None" only if it is true. -->
--
+- No build or lint command is available (`package.json` has no such scripts); no integration suite or CI exists. I did not attempt a deployment because the approved playbook forbids external deployment for this class project.
 
 ---
 
@@ -327,59 +356,178 @@ The risk it covers: **R?**. The real run, with the new test failing:
 
 ### 8.1 The first mitigation
 
-**Risk:** R?
+**Risk:** R2
 
 **If this is the refactor** — the prompt you sent (README Part 8), then the problem → pattern → benefit
 line. Otherwise leave both empty.
 
 ```text
-(the refactor prompt, if this is the refactor)
+Refactor the availability logic into a small, pure module, keeping the existing function
+inputs, outputs, and UI behavior. Use a pattern only if the identified design problem justifies
+it. Do not add new features or dependencies. Show the files you plan to edit before making
+changes.
 ```
 
-**Problem → pattern → benefit:**
+**Plan shown before editing:** I will first add and run the R2 regression test in
+`app/src/booking.test.js`; then edit `app/src/availability.js` with a missing-room guard.
+For the related overlap-rule refactor, I will edit only `app/src/booking.js`,
+`app/src/availability.js`, and `app/src/booking.test.js`: extract a shared pure helper,
+reuse it for the decision and explanation, and test the reported conflict. Public function
+inputs/outputs remain unchanged; no new module or dependency is needed.
 
-**What I rejected from the agent's patch, and why:**
+**Problem → pattern → benefit:** A missing room throws and overlap policy is duplicated →
+guard clause plus a shared pure overlap helper in `booking.js` → invalid input gets clear
+feedback and the Boolean/reason share one predicate, without changing public APIs.
+
+**What I rejected from the agent's patch, and why:** I rejected adding a second module or
+a Strategy pattern; the existing pure booking module can provide the shared helper without
+extra indirection.
 
 The diff I approved (`git diff`):
 
 ```text
-(paste here)
+diff --git a/week-10/app/src/availability.js b/week-10/app/src/availability.js
+index 453db0c..841af35 100644
+--- a/week-10/app/src/availability.js
++++ b/week-10/app/src/availability.js
+@@ -5 +5 @@
+-import { canBook } from "./booking.js";
++import { canBook, findOverlappingBooking } from "./booking.js";
+@@ -62,0 +63,3 @@ export function decideAvailability(request) {
++  if (room === null || room === undefined) {
++    return unavailable("Select a valid room before checking availability.");
++  }
+@@ -97,2 +100,4 @@ export function decideAvailability(request) {
+-    const clash = roomBookings.find(function (booking) {
+-      return start < booking.end && end > booking.start;
++    const clash = findOverlappingBooking({
++      start: start,
++      end: end,
++      bookings: roomBookings
+diff --git a/week-10/app/src/booking.js b/week-10/app/src/booking.js
+index 607b6c3..a433175 100644
+--- a/week-10/app/src/booking.js
++++ b/week-10/app/src/booking.js
+@@ -0,0 +1,7 @@
++export function findOverlappingBooking({ start, end, bookings }) {
++  for (const booking of bookings) {
++    if (start < booking.end && end > booking.start) return booking;
++  }
++  return null;
++}
++
+@@ -6,3 +13 @@ export function canBook({ start, end, now, blocked, bookings }) {
+   if (!(0 <= start && start < end && end <= 1440)) return false;
+   if (!(start > now)) return false;
+   if (end - start > 120) return false;
+   if (blocked) return false;
+-  for (const b of bookings) {
+-    if (start < b.end && end > b.start) return false;
+-  }
++  if (findOverlappingBooking({ start, end, bookings })) return false;
+diff --git a/week-10/app/src/booking.test.js b/week-10/app/src/booking.test.js
+index e45c5c8..612a551 100644
+--- a/week-10/app/src/booking.test.js
++++ b/week-10/app/src/booking.test.js
+@@ -30,0 +31,12 @@ describe("canBook", () => {
++  test("R4 Maintainability: overlap feedback names the matching booking", () => {
++    const result = decideAvailability({
++      room: { id: "a101", name: "A-101", blocked: false },
++      startText: "10:30",
++      endText: "11:30",
++      nowText: "09:00",
++      bookings: [{ roomId: "a101", start: 600, end: 660 }]
++    });
++
++    expect(result.detail).toBe("It overlaps the existing booking 10:00-11:00 in this room.");
++  });
++
+diff --git a/week-10/app/src/booking.test.js b/week-10/app/src/booking.test.js
+index 184eee6..e45c5c8 100644
+--- a/week-10/app/src/booking.test.js
++++ b/week-10/app/src/booking.test.js
+@@ -2,0 +3 @@ import { canBook } from "./booking";
++import { decideAvailability } from "./availability.js";
+@@ -13,0 +15,16 @@ describe("canBook", () => {
++  test("R2 Reliability: a missing room returns an unavailable result", () => {
++    const result = decideAvailability({
++      room: undefined,
++      startText: "11:00",
++      endText: "12:00",
++      nowText: "09:00",
++      bookings: []
++    });
++
++    expect(result).toEqual({
++      available: false,
++      headline: "Unavailable",
++      detail: "Select a valid room before checking availability."
++    });
++  });
++
 ```
 
 ### 8.2 The second mitigation
 
-**Risk:** R?
+**Risk:** R3
 
 **If this is the refactor** — the prompt you sent (README Part 8), then the problem → pattern → benefit
 line. Otherwise leave both empty.
 
 ```text
-(the refactor prompt, if this is the refactor)
+
 ```
 
 **Problem → pattern → benefit:**
 
-**What I rejected from the agent's patch, and why:**
+**What I rejected from the agent's patch, and why:** No separate agent patch was proposed.
+I removed only the two out-of-scope fictional room records and the booking tied to one of
+them; I kept the original A-101 fixture and its booking.
 
 The diff I approved (`git diff`):
 
 ```text
-(paste here)
+diff --git a/week-10/app/src/data.js b/week-10/app/src/data.js
+index c23d932..5583b09 100644
+--- a/week-10/app/src/data.js
++++ b/week-10/app/src/data.js
+@@ -4,3 +4 @@ export const ROOMS = [
+-  { id: "a101", name: "A-101 \u00b7 Lecture Hall", blocked: false, note: "" },
+-  { id: "b214", name: "B-214 \u00b7 Study Room", blocked: true, note: "maintenance until 20 October" },
+-  { id: "c305", name: "C-305 \u00b7 Computer Lab", blocked: false, note: "" }
++  { id: "a101", name: "A-101 \u00b7 Lecture Hall", blocked: false, note: "" }
+@@ -10,2 +8 @@ export const SAMPLE_BOOKINGS = [
+-  { roomId: "a101", start: 600, end: 660 },
+-  { roomId: "c305", start: 780, end: 840 }
++  { roomId: "a101", start: 600, end: 660 }
 ```
 
 ### 8.3 The residual risk
 
 | ID | L before | I before | Score before | L after | I after | Score after | Evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| | | | | | | | |
-| | | | | | | | |
+| R1 | 3 | 2 | 6 | 1 | 2 | 2 | The approved playbook names the real `npm test` command and requires it to pass; checker A3 passes. |
+| R2 | 2 | 3 | 6 | 1 | 2 | 2 | The R2 test now receives an Unavailable result instead of throwing; the final suite passes 21/21. |
+| R3 | 2 | 2 | 4 | 1 | 2 | 2 | `ROOMS` now has one entry and its only sample booking; the browser showed one selector option. |
+| R4 | 2 | 2 | 4 | 1 | 2 | 2 | `canBook` and the explanation now use `findOverlappingBooking`; the suite and R4 message test pass. |
+| R5 | 1 | 3 | 3 | 1 | 3 | 3 | The approved playbook forbids deployments; checker C5 passes. |
 
 ### 8.4 The final run
 
 The real output of the **full** suite after both mitigations. Every test must pass.
 
 ```text
-(paste here)
+> smart-campus-availability@0.0.0 test
+> vitest run
+
+
+ RUN  v5.1.0 C:/Users/mahdi/OneDrive/Desktop/se-practice-remote-check/week-10/app
+
+
+ Test Files  1 passed (1)
+      Tests  21 passed (21)
+   Start at  13:43:22
+   Duration  234ms (transform 54%, import 26%, tests 10%, worker 9%)
 ```
 
 ---
@@ -393,12 +541,12 @@ its files and its commands.
 
 | Rule | What I require |
 | --- | --- |
-| Isolation | |
-| Permitted files | |
-| Commands | |
-| Prohibited actions | |
-| Required evidence | |
-| Before merging or deploying | |
+| Isolation | Work on a separate `week-10-agent/<task>` branch/worktree; do not edit the user's active branch or share a working tree. |
+| Permitted files | Change only the files named in the issue (for this mitigation: `app/src/availability.js`, `app/src/booking.test.js`, or `app/src/data.js`); request approval before expanding scope. |
+| Commands | Run `npm test` in `week-10/app`; from `week-10/`, run `python tests/check_audit.py` and `python tests/validate_submission.py` when report/declaration files change. |
+| Prohibited actions | Do not add login, databases, external APIs, dependencies, real data, secrets, or deployment; do not edit provided checker files or push/merge without approval. |
+| Required evidence | Provide the exact test output, reviewed diff, and (for UI changes) `evidence/ui-desktop.png` and `evidence/ui-mobile.png` with tested widths and behaviors. |
+| Before merging or deploying | Have a human review the diff and green tests; keep the PR open for grading and do not deploy this local class app. |
 
 ### 9.2 Optional — the deck's checklist prompt (not graded)
 
@@ -410,7 +558,7 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| | |
+| L13 | The checker requires an 80–150-word release decision in the student's own words. I have not supplied or invented that statement; it remains pending student authorship. |
 
 ---
 
