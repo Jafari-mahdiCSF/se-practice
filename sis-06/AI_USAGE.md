@@ -24,7 +24,9 @@ showed no change afterwards:** yes
 **I tested only my own application, on my own machine or my own free account:** yes
 
 **The acceptance criteria, the labels, the verdicts, the threat model, the selection, the decision
-and the reflection are my own judgement, written by me:** no — the student selected low-code and Ready with conditions and supplied the reflection; the 8.3 rationale remains incomplete, and the next-improvement suggestion was AI-drafted.
+and the reflection are my own judgement, written by me:** no — AI drafted some criteria and
+threat-model wording, as well as the next-improvement suggestion. I supplied the low-code
+selection and rationale, release decision and reflection.
 
 **Every output in report.md was pasted from a real run, unedited:** no — §5 observations are transcribed summaries; exact snippets from focused Node runs and the read-only agent response are included where shown.
 

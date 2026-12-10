@@ -432,9 +432,11 @@ to change the review scope or run external actions.
 | Implementation | Not tracked | Not tracked |
 | Debugging | Not tracked | Not tracked |
 | Testing | Not tracked | Not tracked |
+| Total elapsed (measured) | 60 | 45 |
 
-Phase timing was not recorded contemporaneously. I cannot reconstruct eight defensible minute
-values from commit timestamps, so I am disclosing the missing measurement rather than inventing it.
+I measured 60 total minutes for the code-based version and 45 total minutes for the low-code
+version. I did not record the setup, implementation, debugging and testing breakdown, so those
+phase values remain untracked rather than being inferred from commit timestamps.
 
 ### 8.2 Comparison matrix
 
@@ -453,8 +455,16 @@ Evidence, not opinions. **Test pass count** as `N/M`, exactly as your §5 table 
 
 **Selected:** low-code
 
-The student selected low-code but has not supplied a consistent 40+ word rationale. The earlier
-rationale supported code-based, so I have not rewritten it as the student's own judgement.
+I selected Google Sheets for the seat-request checker because it provides a simple way to store
+and manage seat information using rows, columns, and built-in formulas. It makes it easy to
+calculate the number of accepted seats and the remaining seats after each request. Compared with
+the JavaScript implementation, Google Sheets requires less setup and allows changes to be made
+directly to the data. It is also useful for quickly checking results and identifying incorrect
+values. However, JavaScript offers more flexibility for custom validation, error handling, and
+user interactions. Google Sheets was suitable for this feature because its built-in spreadsheet
+functions can handle the basic calculations without requiring a complete application interface.
+The sheet evaluates each fictional case independently; it does not reserve seats or mutate
+booking data.
 
 ---
 
@@ -523,8 +533,7 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| L13 | Phase minutes were not tracked; I will not invent eight measurements from commit timestamps. |
-| L14 | The selected approach is low-code, but the only rationale provided earlier supported code-based. I need to write a consistent 40+ word rationale in my own words. |
+| L13 | Total elapsed times were measured, but per-phase minutes were not tracked; I will not infer phase values from commit timestamps. |
 
 `python tests/validate_submission.py` also reports D3 because `student_id` is intentionally blank
 in this public repository; I will not publish that personal identifier here.
