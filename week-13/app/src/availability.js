@@ -61,7 +61,7 @@ export function decideAvailability(request) {
     return {
       isAvailable: false,
       reasonCode: reasonCode,
-      message: "Duration is " + durationMinutes + " minutes; the maximum is 120 minutes."
+      message: durationMinutes + " minutes is too long: a booking can last at most 120 minutes. Choose 120 or less."
     };
   }
   if (reasonCode === "room_blocked") {
