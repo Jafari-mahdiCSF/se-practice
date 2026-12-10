@@ -28,6 +28,18 @@ describe("canBook", () => {
     });
   });
 
+  test("R4 Maintainability: overlap feedback names the matching booking", () => {
+    const result = decideAvailability({
+      room: { id: "a101", name: "A-101", blocked: false },
+      startText: "10:30",
+      endText: "11:30",
+      nowText: "09:00",
+      bookings: [{ roomId: "a101", start: 600, end: 660 }]
+    });
+
+    expect(result.detail).toBe("It overlaps the existing booking 10:00-11:00 in this room.");
+  });
+
   test("T01 AC4: touching after the existing booking", () => {
     const { now, blocked, bookings } = fixture();
     expect(canBook({ start: 660, end: 720, now, blocked, bookings })).toBe(true);

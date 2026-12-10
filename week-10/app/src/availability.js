@@ -2,7 +2,7 @@
  * Page-level messages. The Available / Unavailable boolean comes from canBook.
  */
 
-import { canBook } from "./booking.js";
+import { canBook, findOverlappingBooking } from "./booking.js";
 
 const MAX_BOOKING_MINUTES = 120;
 const END_OF_DAY = 1440;
@@ -60,6 +60,9 @@ export function decideAvailability(request) {
   if (start === END_OF_DAY) {
     return unavailable("24:00 can only be the end of a slot, never the start.");
   }
+  if (room === null || room === undefined) {
+    return unavailable("Select a valid room before checking availability.");
+  }
 
   const roomBookings = (request.bookings || [])
     .filter(function (booking) {
@@ -94,8 +97,10 @@ export function decideAvailability(request) {
       return unavailable("Start " + clockText(start) + " is not after the current time " +
         clockText(now) + ".");
     }
-    const clash = roomBookings.find(function (booking) {
-      return start < booking.end && end > booking.start;
+    const clash = findOverlappingBooking({
+      start: start,
+      end: end,
+      bookings: roomBookings
     });
     if (clash) {
       return unavailable("It overlaps the existing booking " + clockText(clash.start) + "-" +
