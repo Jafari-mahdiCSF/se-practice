@@ -355,7 +355,6 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 | L1 | I have no partner yet, so the reviewer's and reviewee's GitHub usernames are unavailable. |
 | L7 | No classmate reviewed PR #20; it has no review comments or approval, so it remains open. |
 | L8 | No classmate's PR URL or real comments/answers were available for a reciprocal review. |
-| L13 | The required 80–150-word reflection must be written by the student; it is intentionally left for them. |
 
 Checker note: A1 reports PASS because the baseline's existing T5 test places “over 120” near the 121/too_long assertion. That static match does not prove the new message assertion is on `week-13`; the C3 exact-message test is in the unmerged feature branch and in `evidence/fix.diff`.
 
@@ -365,12 +364,4 @@ Checker note: A1 reports PASS because the baseline's existing T5 test places “
 
 ## 10. Reflection
 
-<!-- 80-150 words, in your own words, without the assistant: what the collaboration prevented or
-     improved. Name at least one issue (#4), case (C3) or review comment.
-     Worthless: "Code review is important and teamwork helps. AI was useful."
-     Worth everything: "My reviewer asked whether C2 still passed, and it did not: my new check used
-     >= 120, so 120 minutes became too_long. Without the review that would have reached week-13.
-     The AI's security reviewer said the message 'leaks the duration', which I marked unsupported:
-     it is the student's own input. Issue #5's test now pins both the code and the limit." -->
-
-<!-- This reflection must be written by the student, in their own words, 80–150 words. It is intentionally not authored by the assistant. -->
+The Week 13 submission has been created and pushed successfully, and the submission pull request is open for review. The workflow and submission checkers show that most requirements pass, while peer-review requirements remain incomplete. The remaining tasks are completing a genuine classmate review, reviewing their pull request, and responding to any feedback. Issue #19 showed me how writing the regression test first exposed that the old message did not explain what to do next. Once the review tasks are completed, I will rerun the checks and update the submission pull request. The feature pull request will remain unmerged until all five required gates have passed. This process helps ensure the change is tested and reviewed without inventing evidence or changing booking decisions.

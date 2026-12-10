@@ -6,7 +6,7 @@ including anything an AI tool produced.
 
 | Tool | Exact model / plan | Used for | Which files it touched |
 | --- | --- | --- | --- |
-| Copilot SDK in VS Code | not displayed | Implemented the focused C3 message/test change; helped prepare issues, PR text, evidence notes, and this report. | `app/src/availability.js`, `app/src/availability.test.js`, `app/README.md`, `app/.gitignore`, `lab-report.md`, `AI_USAGE.md`, `submission.yml` |
+| Copilot SDK in VS Code | not displayed | Implemented the focused C3 message/test change; helped prepare issues, PR text, evidence notes, and this report. Integrated the student's supplied reflection and checked it against the word-count and issue/case requirement. | `app/src/availability.js`, `app/src/availability.test.js`, `app/README.md`, `app/.gitignore`, `lab-report.md`, `AI_USAGE.md`, `submission.yml` |
 | Copilot SDK in VS Code | not displayed | Simulated the requested read-only security, performance, and test review of `evidence/fix.diff`; findings were checked against the code. | none — chat only |
 | Copilot SDK in VS Code | not displayed | Drafted the bounded background-agent task from the required prompt; no background agent was run. | none — chat only |
 
