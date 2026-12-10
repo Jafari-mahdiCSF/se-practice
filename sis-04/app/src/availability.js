@@ -1,10 +1,10 @@
 /*
- * Page-level messages. The Available / Unavailable boolean comes from canBook.
+ * Page-level messages. The Available / Unavailable boolean comes from checkRoom, which calls canBook.
+ * This module formats times and words; it does not decide availability.
  */
 
-import { canBook } from "./booking.js";
+import { checkRoom, MAX_BOOKING_MINUTES } from "./booking.js";
 
-const MAX_BOOKING_MINUTES = 120;
 const END_OF_DAY = 1440;
 
 export function parseClock(text) {
@@ -35,80 +35,52 @@ export function clockText(minutes) {
   return String(hours).padStart(2, "0") + ":" + String(mins).padStart(2, "0");
 }
 
+export function nowClock() {
+  const today = new Date();
+  return clockText(today.getHours() * 60 + today.getMinutes());
+}
+
 function unavailable(detail) {
   return { available: false, headline: "Unavailable", detail: detail };
 }
 
-export function decideAvailability(request) {
-  const room = request.room;
-  const start = parseClock(request.startText);
-  const end = parseClock(request.endText);
-  const now = parseClock(request.nowText);
-
-  if (start === null) {
-    return unavailable("The start must be a time like 11:00 (00:00 to 23:59).");
-  }
-  if (end === null) {
-    return unavailable("The end must be a time like 12:00, or 24:00 for the end of the day.");
-  }
-  if (now === null) {
-    return unavailable("Enter the current time as HH:MM so the check can compare with it.");
-  }
-  if (now === END_OF_DAY) {
-    return unavailable("The current time cannot be 24:00.");
-  }
-  if (start === END_OF_DAY) {
-    return unavailable("24:00 can only be the end of a slot, never the start.");
-  }
-
-  const roomBookings = (request.bookings || [])
-    .filter(function (booking) {
-      return booking.roomId === room.id;
-    })
-    .map(function (booking) {
-      return { start: booking.start, end: booking.end };
-    });
-
-  const allowed = canBook({
-    start: start,
-    end: end,
-    now: now,
-    blocked: room.blocked,
-    bookings: roomBookings
+export function decideRoom(rooms, roomId, request) {
+  const room = rooms.find(function (item) {
+    return item.id === roomId;
   });
 
-  if (!allowed) {
-    if (room.blocked) {
-      return unavailable(room.name + " is blocked" + (room.note ? " (" + room.note + ")" : "") +
-        ", so no window can be booked in it.");
-    }
-    if (start >= end) {
-      return unavailable("Start " + clockText(start) + " is not before end " + clockText(end) +
-        " - that window is reversed.");
-    }
-    if (end - start > MAX_BOOKING_MINUTES) {
-      return unavailable("That window is " + (end - start) + " minutes long; the limit is " +
-        MAX_BOOKING_MINUTES + " minutes.");
-    }
-    if (start <= now) {
-      return unavailable("Start " + clockText(start) + " is not after the current time " +
-        clockText(now) + ".");
-    }
-    const clash = roomBookings.find(function (booking) {
-      return start < booking.end && end > booking.start;
-    });
-    if (clash) {
-      return unavailable("It overlaps the existing booking " + clockText(clash.start) + "-" +
-        clockText(clash.end) + " in this room.");
-    }
-    return unavailable("Unavailable.");
+  if (!room) {
+    return unavailable("Choose a room from the matching rooms first.");
   }
 
-  return {
-    available: true,
-    headline: "Available",
-    detail: clockText(start) + "-" + clockText(end) + " (" + (end - start) + " min) in " +
-      room.name + ": it starts after " + clockText(now) +
-      " and no existing booking overlaps it."
-  };
+  const allowed = checkRoom(rooms, roomId, request);
+
+  if (allowed) {
+    return {
+      available: true,
+      headline: "Available",
+      detail: clockText(request.start) + "-" + clockText(request.end) + " (" +
+        (request.end - request.start) + " min) in " + room.name + ": it starts after " +
+        clockText(request.now) + " and no existing booking overlaps it."
+    };
+  }
+
+  if (room.blocked) {
+    return unavailable(room.name + " is blocked" + (room.note ? " (" + room.note + ")" : "") +
+      ", so no window can be booked in it.");
+  }
+  if (request.start >= request.end) {
+    return unavailable("Start " + clockText(request.start) + " is not before end " +
+      clockText(request.end) + " - that window is reversed.");
+  }
+  if (request.end - request.start > MAX_BOOKING_MINUTES) {
+    return unavailable("That window is " + (request.end - request.start) + " minutes long; the limit is " +
+      MAX_BOOKING_MINUTES + " minutes.");
+  }
+  if (request.start <= request.now) {
+    return unavailable("Start " + clockText(request.start) + " is not after the current time " +
+      clockText(request.now) + ".");
+  }
+  return unavailable(clockText(request.start) + "-" + clockText(request.end) + " in " + room.name +
+    " clashes with an existing booking; the room's bookings are listed below.");
 }

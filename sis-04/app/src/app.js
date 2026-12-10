@@ -1,9 +1,14 @@
-/* Wiring only: read the fields, ask availability.js for the decision, render the answer. */
+/* The page wires filters and form values to the rule modules, then renders their results. */
 
-import { ROOMS, SAMPLE_BOOKINGS } from "./data.js";
-import { decideAvailability, clockText } from "./availability.js";
+import { ROOMS, EQUIPMENT } from "./rooms.js";
+import { filterRooms } from "./filter.js";
+import { clockText, decideRoom, nowClock, parseClock } from "./availability.js";
 
+const attendeesInput = document.getElementById("attendees");
 const roomSelect = document.getElementById("room");
+const matchCount = document.getElementById("match-count");
+const equipmentOptions = document.getElementById("equipment-options");
+const emptyState = document.getElementById("empty-state");
 const nowInput = document.getElementById("now");
 const startInput = document.getElementById("start");
 const endInput = document.getElementById("end");
@@ -17,74 +22,111 @@ const dataStatus = document.getElementById("data-status");
 
 let checksThisSession = 0;
 
+function selectedEquipment() {
+  return Array.from(equipmentOptions.querySelectorAll("input:checked"))
+    .map(function (input) {
+      return input.value;
+    });
+}
+
+function matchingRooms() {
+  return filterRooms(ROOMS, {
+    attendees: attendeesInput.value,
+    equipment: selectedEquipment()
+  });
+}
+
 function currentRoom() {
-  return ROOMS.find(function (room) {
+  return matchingRooms().find(function (room) {
     return room.id === roomSelect.value;
   });
 }
 
-function bookingsFor(roomId) {
-  return SAMPLE_BOOKINGS.filter(function (booking) {
-    return booking.roomId === roomId;
-  }).sort(function (a, b) {
-    return a.start - b.start;
+function renderEquipment() {
+  EQUIPMENT.forEach(function (item) {
+    const label = document.createElement("label");
+    label.className = "check equipment-option";
+
+    const input = document.createElement("input");
+    input.type = "checkbox";
+    input.value = item.id;
+    input.addEventListener("change", refreshRooms);
+
+    const text = document.createElement("span");
+    text.textContent = item.label;
+
+    label.appendChild(input);
+    label.appendChild(text);
+    equipmentOptions.appendChild(label);
   });
 }
 
-function clockNow() {
-  const today = new Date();
-  return String(today.getHours()).padStart(2, "0") + ":" +
-    String(today.getMinutes()).padStart(2, "0");
-}
-
-function readRequest() {
-  return {
-    room: currentRoom(),
-    startText: startInput.value,
-    endText: endOfDayInput.checked ? "24:00" : endInput.value,
-    nowText: nowInput.value,
-    bookings: SAMPLE_BOOKINGS
-  };
-}
-
-function renderRooms() {
+function renderRooms(preferredId) {
+  const rooms = matchingRooms();
+  const previouslySelected = preferredId || roomSelect.value;
   roomSelect.innerHTML = "";
-  ROOMS.forEach(function (room) {
+
+  rooms.forEach(function (room) {
     const option = document.createElement("option");
     option.value = room.id;
     option.textContent = room.name + (room.blocked ? " (blocked)" : "");
     roomSelect.appendChild(option);
   });
+
+  const stillMatches = rooms.some(function (room) {
+    return room.id === previouslySelected;
+  });
+  if (stillMatches) {
+    roomSelect.value = previouslySelected;
+  }
+
+  roomSelect.disabled = rooms.length === 0;
+  checkButton.disabled = rooms.length === 0;
+  emptyState.hidden = rooms.length !== 0;
+  matchCount.textContent = "(" + rooms.length + ")";
+  return rooms;
 }
 
-function updateRoomStatus() {
-  const room = currentRoom();
+function renderRoomStatus(room) {
+  if (!room) {
+    roomStatus.textContent = "";
+    roomStatus.className = "hint";
+    return;
+  }
+
   if (room.blocked) {
-    roomStatus.textContent = "This room is blocked" + (room.note ? " (" + room.note + ")" : "") +
-      ", so every check on it answers Unavailable.";
+    roomStatus.textContent = "Blocked" + (room.note ? " — " + room.note : "") +
+      ". This room will never be reported available.";
     roomStatus.className = "hint blocked";
     return;
   }
-  const count = bookingsFor(room.id).length;
-  roomStatus.textContent = "Not blocked. " + count +
-    (count === 1 ? " existing booking" : " existing bookings") + " in the sample data.";
+
+  const bookingCount = room.bookings.length;
+  roomStatus.textContent = room.capacity + " seats · " + room.equipment.join(", ") +
+    " · " + bookingCount + (bookingCount === 1 ? " existing booking" : " existing bookings");
   roomStatus.className = "hint";
 }
 
-function renderBookings() {
-  const room = currentRoom();
-  roomLabel.textContent = room.name;
+function renderBookings(room) {
+  roomLabel.textContent = room ? room.name : "no matching room";
   bookingsList.innerHTML = "";
-  const list = bookingsFor(room.id);
-  if (list.length === 0) {
-    const empty = document.createElement("li");
-    empty.textContent = "No bookings in the sample data.";
-    bookingsList.appendChild(empty);
+  if (!room) {
     return;
   }
-  list.forEach(function (booking) {
+
+  const bookings = room.bookings.slice().sort(function (a, b) {
+    return a.start - b.start;
+  });
+  if (bookings.length === 0) {
     const item = document.createElement("li");
-    item.textContent = clockText(booking.start) + " - " + clockText(booking.end);
+    item.textContent = "No existing bookings in the sample data.";
+    bookingsList.appendChild(item);
+    return;
+  }
+
+  bookings.forEach(function (booking) {
+    const item = document.createElement("li");
+    item.textContent = clockText(booking.start) + " – " + clockText(booking.end);
     bookingsList.appendChild(item);
   });
 }
@@ -101,36 +143,82 @@ function showDecision(decision) {
   detail.className = "result-detail";
   detail.textContent = decision.detail;
 
-  resultBox.innerHTML = "";
-  resultBox.appendChild(head);
-  resultBox.appendChild(detail);
+  resultBox.replaceChildren(head, detail);
 }
 
 function updateDataStatus() {
-  const room = currentRoom();
-  const count = bookingsFor(room.id).length;
-  dataStatus.textContent = "Booking data: " + count + (count === 1 ? " booking" : " bookings") +
-    " for this room, unchanged by the check. Checks on this page load: " + checksThisSession + ".";
+  dataStatus.textContent = "Sample booking data is read-only. Availability checks this page load: " +
+    checksThisSession + ".";
 }
 
+function validateTimeRequest() {
+  const start = parseClock(startInput.value);
+  const end = parseClock(endOfDayInput.checked ? "24:00" : endInput.value);
+  const now = parseClock(nowInput.value);
+
+  if (start === null || start === 1440) {
+    return { error: "Enter a valid start time from 00:00 to 23:59." };
+  }
+  if (end === null) {
+    return { error: "Enter a valid end time, or choose ends at 24:00." };
+  }
+  if (now === null || now === 1440) {
+    return { error: "Enter a valid current time from 00:00 to 23:59." };
+  }
+
+  return { start: start, end: end, now: now };
+}
+
+function updateResult() {
+  const room = currentRoom();
+  if (!room) {
+    showDecision({
+      available: false,
+      headline: "No matching rooms",
+      detail: "Adjust the attendee count or equipment filters to continue."
+    });
+    return;
+  }
+
+  const request = validateTimeRequest();
+  if (request.error) {
+    showDecision({ available: false, headline: "Check the time inputs", detail: request.error });
+    return;
+  }
+  showDecision(decideRoom(ROOMS, room.id, request));
+}
+
+function refreshRooms() {
+  const previousRoomId = roomSelect.value;
+  const rooms = renderRooms(previousRoomId);
+  const room = rooms.find(function (item) {
+    return item.id === roomSelect.value;
+  }) || rooms[0];
+
+  if (room) {
+    roomSelect.value = room.id;
+  }
+  renderRoomStatus(room);
+  renderBookings(room);
+  updateResult();
+  updateDataStatus();
+}
+
+attendeesInput.addEventListener("input", refreshRooms);
+roomSelect.addEventListener("change", refreshRooms);
 checkButton.addEventListener("click", function () {
   checksThisSession += 1;
-  showDecision(decideAvailability(readRequest()));
+  updateResult();
   updateDataStatus();
 });
-
-roomSelect.addEventListener("change", function () {
-  renderBookings();
-  updateRoomStatus();
-  updateDataStatus();
-});
-
 endOfDayInput.addEventListener("change", function () {
   endInput.disabled = endOfDayInput.checked;
+  updateResult();
+});
+[nowInput, startInput, endInput].forEach(function (input) {
+  input.addEventListener("change", updateResult);
 });
 
-nowInput.value = clockNow();
-renderRooms();
-renderBookings();
-updateRoomStatus();
-updateDataStatus();
+nowInput.value = nowClock();
+renderEquipment();
+refreshRooms();
