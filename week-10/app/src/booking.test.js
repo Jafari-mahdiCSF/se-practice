@@ -1,5 +1,6 @@
 import { describe, test, expect } from "vitest";
 import { canBook } from "./booking";
+import { decideAvailability } from "./availability.js";
 
 function fixture(overrides) {
   return {
@@ -11,6 +12,22 @@ function fixture(overrides) {
 }
 
 describe("canBook", () => {
+  test("R2 Reliability: a missing room returns an unavailable result", () => {
+    const result = decideAvailability({
+      room: undefined,
+      startText: "11:00",
+      endText: "12:00",
+      nowText: "09:00",
+      bookings: []
+    });
+
+    expect(result).toEqual({
+      available: false,
+      headline: "Unavailable",
+      detail: "Select a valid room before checking availability."
+    });
+  });
+
   test("T01 AC4: touching after the existing booking", () => {
     const { now, blocked, bookings } = fixture();
     expect(canBook({ start: 660, end: 720, now, blocked, bookings })).toBe(true);
