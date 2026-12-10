@@ -1,7 +1,7 @@
 export function evaluateSeatRequest({ capacity, registered, requested }) {
   const remaining = capacity - registered;
 
-  if (requested < remaining) {
+  if (requested <= remaining) {
     const remainingAfter = remaining - requested;
     return {
       status: "ACCEPTED",
