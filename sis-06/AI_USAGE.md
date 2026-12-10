@@ -30,6 +30,8 @@ and the reflection are my own judgement, written by me:** no — the student sel
 
 **No real credentials, payment details, student records or personal data are anywhere in `sis-06/`:** yes — no such data is used as app/test input; the author's name appears in the report header.
 
+The public `submission.yml` omits the student's personal ID; the shape validator's D3 failure is disclosed in `report.md` §11.3.
+
 **Anything I accepted from the AI without fully understanding it:**
 The next-improvement suggestion in `report.md` §10 was drafted by the assistant; the student should replace it if it is not their own priority.
 

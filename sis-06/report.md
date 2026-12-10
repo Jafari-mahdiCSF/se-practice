@@ -525,3 +525,6 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 | --- | --- |
 | L13 | Phase minutes were not tracked; I will not invent eight measurements from commit timestamps. |
 | L14 | The selected approach is low-code, but the only rationale provided earlier supported code-based. I need to write a consistent 40+ word rationale in my own words. |
+
+`python tests/validate_submission.py` also reports D3 because `student_id` is intentionally blank
+in this public repository; I will not publish that personal identifier here.
