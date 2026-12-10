@@ -1,0 +1,62 @@
+{
+  "contract": {
+    "capacity": "integer from 1 through 40",
+    "registered": "integer from 0 through capacity",
+    "requested": "integer from 1 through 4",
+    "stateful": false
+  },
+  "cases": [
+    {
+      "id": "T1",
+      "category": "normal",
+      "input": { "capacity": 12, "registered": 5, "requested": 3 },
+      "expected": { "status": "ACCEPTED", "remainingAfter": 4 }
+    },
+    {
+      "id": "T2",
+      "category": "boundary",
+      "input": { "capacity": 1, "registered": 0, "requested": 1 },
+      "expected": { "status": "ACCEPTED", "remainingAfter": 0 }
+    },
+    {
+      "id": "T3",
+      "category": "boundary",
+      "input": { "capacity": 10, "registered": 6, "requested": 4 },
+      "expected": { "status": "ACCEPTED", "remainingAfter": 0 }
+    },
+    {
+      "id": "T4",
+      "category": "boundary",
+      "input": { "capacity": 10, "registered": 7, "requested": 4 },
+      "expected": { "status": "REJECTED", "remaining": 3 }
+    },
+    {
+      "id": "T5",
+      "category": "invalid",
+      "input": { "capacity": 10, "registered": 0, "requested": 0 },
+      "expected": { "status": "INVALID_INPUT" }
+    },
+    {
+      "id": "T6",
+      "category": "invalid",
+      "input": { "capacity": 10, "registered": 0, "requested": 1.5 },
+      "expected": { "status": "INVALID_INPUT" }
+    },
+    {
+      "id": "T7",
+      "category": "repeated",
+      "input": { "capacity": 10, "registered": 6, "requested": 4 },
+      "repetitions": 2,
+      "expected": {
+        "each": { "status": "ACCEPTED", "remainingAfter": 0 },
+        "registeredAfterChecks": 6
+      }
+    },
+    {
+      "id": "T8",
+      "category": "error",
+      "input": { "capacity": 10, "registered": 11, "requested": 1 },
+      "expected": { "status": "INVALID_EVENT_DATA" }
+    }
+  ]
+}

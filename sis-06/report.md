@@ -28,8 +28,13 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 ### 2.1 User, problem, feature and scope
 
-<!-- 150-250 words: who uses it, what problem it solves, what the feature does, what is in scope
-     and what is out of scope. Write below this line -->
+Volunteer organizers for small, fictional workshops use this checker before they confirm a group request. They need a consistent answer about whether a requested number of seats fits the event's stated capacity and current registration count. Manually subtracting counts is simple, but inconsistent or mistyped values can produce a misleading answer, especially when a request exactly fills the remaining seats.
+
+The single feature evaluates one request using three inputs: event capacity, seats already registered, and seats requested. It validates each value, determines whether the request fits, and reports the resulting seat count or a clear rejection reason. The same rules are implemented in a JavaScript page and a Google Sheets formula sheet.
+
+This is a decision aid only. It does not create, confirm, or reserve a booking, decrement registered seats, identify attendees, or persist requests. Repeating the same inputs must therefore return the same answer. The fictional event data is intentionally small and contains no real people or records. Inputs must use whole numbers; capacity is 1–40, the registered count is 0 through capacity, and a request is 1–4 seats. Inconsistent event data is treated as an operational failure rather than silently corrected.
+
+In scope are validation, the fit calculation, readable success/rejection/error feedback, and repeatability for one event at a time. Out of scope are accounts, personal data, payments, databases, concurrency, actual booking, waitlists, external APIs, public sharing, and production deployment. The code version uses no third-party packages, and the spreadsheet remains private to its owner.
 
 ### 2.2 Acceptance criteria
 
@@ -38,27 +43,29 @@ and one `failure`.
 
 | ID | Observable criterion | Kind | How I check it |
 | --- | --- | --- | --- |
-| AC1 | | | |
-| AC2 | | | |
-| AC3 | | | |
-| AC4 | | | |
+| AC1 | A valid request that fits is accepted and reports remaining seats after the request. | normal | Run T1 and compare status and remaining count. |
+| AC2 | A request larger than the available seats is rejected and reports the available count. | normal | Run T4; verify registered seats are not changed. |
+| AC3 | Minimum capacity/request and an exact-capacity request are evaluated inclusively. | normal | Run T2 and T3. |
+| AC4 | Zero, fractional, missing, or non-numeric request values are rejected with input guidance. | invalid input | Run T5 and T6; inspect message and status. |
+| AC5 | Repeating the same check returns the same result and leaves registered seats unchanged. | normal | Run T7 twice and compare outputs and inputs. |
+| AC6 | Registered seats greater than capacity produce an explicit event-data failure, not a misleading availability answer. | failure | Run T8; verify failure status and corrective message. |
 
 ### 2.3 Feature contract
 
 | Part | Specification |
 | --- | --- |
-| Inputs (types, allowed ranges) | |
-| Outputs | |
-| Rules | |
-| Error feedback | |
+| Inputs (types, allowed ranges) | `capacity`: whole number 1–40; `registered`: whole number 0–capacity; `requested`: whole number 1–4. Empty/text values are invalid. |
+| Outputs | Status `ACCEPTED`, `REJECTED`, `INVALID_INPUT`, or `INVALID_EVENT_DATA`; a user-facing message; remaining seats on valid event data. |
+| Rules | Validate numeric whole-number inputs and ranges first. Compute `remaining = capacity - registered`. Accept iff `requested <= remaining`; otherwise reject. The check is stateless and does not change `registered`. |
+| Error feedback | Invalid request: “Choose a whole number from 1 to 4 seats.” Invalid event data: “Registered seats exceed capacity; ask the organizer to correct the event data.” Non-numeric input: request numeric values. |
 
 Example data, at least three rows:
 
 | # | Input | Expected result |
 | --- | --- | --- |
-| 1 | | |
-| 2 | | |
-| 3 | | |
+| 1 | capacity=12, registered=5, requested=3 | ACCEPTED; 4 seats remain after the request. |
+| 2 | capacity=1, registered=0, requested=1 | ACCEPTED; 0 seats remain after the request. |
+| 3 | capacity=10, registered=11, requested=1 | INVALID_EVENT_DATA; show corrective guidance, do not report availability. |
 
 ---
 
@@ -143,14 +150,14 @@ At least eight cases, T1–T8, written **before** either version was built. **Ca
 
 | ID | Category | Input | Expected | Code-based observed | Code verdict | Low-code observed | Low-code verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| T1 | | | | | | | |
-| T2 | | | | | | | |
-| T3 | | | | | | | |
-| T4 | | | | | | | |
-| T5 | | | | | | | |
-| T6 | | | | | | | |
-| T7 | | | | | | | |
-| T8 | | | | | | | |
+| T1 | normal | capacity=12, registered=5, requested=3 | ACCEPTED; remainingAfter=4 | Pending implementation | NOT RUN | Not built yet | NOT RUN |
+| T2 | boundary | capacity=1, registered=0, requested=1 | ACCEPTED; remainingAfter=0 | Pending implementation | NOT RUN | Not built yet | NOT RUN |
+| T3 | boundary | capacity=10, registered=6, requested=4 | ACCEPTED; remainingAfter=0 | Pending implementation | NOT RUN | Not built yet | NOT RUN |
+| T4 | boundary | capacity=10, registered=7, requested=4 | REJECTED; only 3 seats remain | Pending implementation | NOT RUN | Not built yet | NOT RUN |
+| T5 | invalid | capacity=10, registered=0, requested=0 | INVALID_INPUT; ask for 1–4 whole seats | Pending implementation | NOT RUN | Not built yet | NOT RUN |
+| T6 | invalid | capacity=10, registered=0, requested=1.5 | INVALID_INPUT; ask for 1–4 whole seats | Pending implementation | NOT RUN | Not built yet | NOT RUN |
+| T7 | repeated | Run T3 twice with identical inputs; do not reserve seats | Both ACCEPTED with remainingAfter=0; registered stays 6 | Pending implementation | NOT RUN | Not built yet | NOT RUN |
+| T8 | error | capacity=10, registered=11, requested=1 | INVALID_EVENT_DATA; corrective guidance | Pending implementation | NOT RUN | Not built yet | NOT RUN |
 
 ---
 
