@@ -1,6 +1,6 @@
 # Week 13 — Lab report
 
-**Name:** pending student entry
+**Name:** Mahdi Jafari
 **Group:** not provided
 **Date:** 2026-12-10
 
