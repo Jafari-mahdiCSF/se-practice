@@ -77,21 +77,23 @@ The file in `code/` for each part (add the function name if you like: `code/logi
 
 | Part | File in `code/` | What it does |
 | --- | --- | --- |
-| Input validation | | |
-| Core logic | | |
-| User-facing output | | |
+| Input validation | `code/src/validation.js: validateSeatRequest` | Checks required numeric values and their allowed ranges; reports invalid input or inconsistent event data. |
+| Core logic | `code/src/logic.js: evaluateSeatRequest` | Compares the request with remaining seats and returns a deterministic result without mutating input. |
+| User-facing output | `code/index.html`, `code/src/output.js`, `code/style.css` | Collects three values and displays feedback through a polite live region. |
 
 ### 3.2 Build and run
 
 The commands, exactly as in `code/README.md`:
 
 ```text
-(paste here)
+From sis-06/: node --test tests/seat-checker.test.js
+From sis-06/code/: python -m http.server 8000
+Open http://localhost:8000/
 ```
 
 ### 3.3 Demonstration
 
-<!-- Name the screenshot(s) in evidence/ (code-....png) and say what each shows. Write below this line -->
+The working UI screenshot will be `evidence/code-demo.png`; it will show the final implementation's accepted request and remaining-seat feedback after the two confirmed issues are fixed.
 
 ### 3.4 AI prompts, edits and my own decisions
 
@@ -100,9 +102,9 @@ The commands, exactly as in `code/README.md`:
 
 | # | Kind | What | Why |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | prompt | Asked for one small, dependency-free code implementation of the user-approved seat-request contract, with validation, decision logic and output separated. | Keeps the code version aligned with §2 and makes its modules independently reviewable. |
+| 2 | decision | I approved the 1–40 capacity, 0–capacity registered count, 1–4 request limits and the stateless “check, do not reserve” behavior. | These are the feature rules used for both implementations and all eight cases. |
+| 3 | edit | Pending review and verification of the initial test failures. | I will record the two fixes after reproducing and retesting them. |
 
 ---
 
