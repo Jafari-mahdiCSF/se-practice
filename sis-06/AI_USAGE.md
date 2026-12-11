@@ -37,5 +37,5 @@ The public `submission.yml` omits the student's personal ID; the shape validator
 **Anything I accepted from the AI without fully understanding it:**
 The next-improvement suggestion in `report.md` §10 was drafted by the assistant; the student should replace it if it is not their own priority.
 
-Signed: pending student sign-off
-Date: 2026-12-10
+Signed: Mahdi Jafari
+Date: 2026-12-11

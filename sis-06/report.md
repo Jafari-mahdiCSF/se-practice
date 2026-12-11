@@ -432,9 +432,9 @@ to change the review scope or run external actions.
 | Implementation | Not tracked | Not tracked |
 | Debugging | Not tracked | Not tracked |
 | Testing | Not tracked | Not tracked |
-| Total elapsed (measured) | 60 | 45 |
+| Total elapsed (measured) | 70 | 45 |
 
-I measured 60 total minutes for the code-based version and 45 total minutes for the low-code
+I measured 70 total minutes for the code-based version and 45 total minutes for the low-code
 version. I did not record the setup, implementation, debugging and testing breakdown, so those
 phase values remain untracked rather than being inferred from commit timestamps.
 
