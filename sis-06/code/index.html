@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Workshop Seat Request Checker</title>
+    <link rel="stylesheet" href="./style.css">
+    <script type="module" src="./src/app.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow">Fictional workshop tool</p>
+        <h1>Check a seat request</h1>
+        <p>This checks capacity only. It does not reserve seats.</p>
+      </header>
+
+      <form id="request-form">
+        <label for="capacity">Event capacity (1–40)</label>
+        <input id="capacity" name="capacity" type="text" inputmode="numeric" value="10" required>
+
+        <label for="registered">Seats already registered</label>
+        <input id="registered" name="registered" type="text" inputmode="numeric" value="6" required>
+
+        <label for="requested">Seats requested (1–4)</label>
+        <input id="requested" name="requested" type="text" inputmode="numeric" value="4" required>
+
+        <button type="submit">Check request</button>
+      </form>
+
+      <section id="result" aria-live="polite" aria-atomic="true" data-status="IDLE">
+        Enter the event counts and check the request.
+      </section>
+      <p class="notice">A repeated check does not change the registered-seat count.</p>
+    </main>
+  </body>
+</html>
