@@ -104,7 +104,7 @@ is optional: a question you asked me, and the answer, if any.
 
 | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
-| CP1 Requirements | 2026-12-11 | pending | None | Starter copied; baseline and requirements are being formalized from the original pre-generation prompt. |
+| CP1 Requirements | 2026-12-11 | `2f7b122` | None | Starter copied; baseline and requirements were formalized from the original pre-generation prompt. |
 | CP2 Design | pending | pending | pending | Pending design source and wireframe work. |
 | CP3 Prototype | pending | pending | pending | Pending unchanged source snapshot from the original generated commit. |
 | CP4 Quality | pending | pending | pending | Pending translation, test, security and review evidence. |
