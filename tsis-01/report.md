@@ -106,7 +106,7 @@ is optional: a question you asked me, and the answer, if any.
 | --- | --- | --- | --- | --- |
 | CP1 Requirements | 2026-12-11 | `2f7b122` | None | Starter copied; baseline and requirements were formalized from the original pre-generation prompt. |
 | CP2 Design | 2026-12-11 | `6173b21` | None | Added source diagrams and desktop/mobile wireframes based on the verified component layout and the author's original design prompt. |
-| CP3 Prototype | pending | pending | pending | Pending unchanged source snapshot from the original generated commit. |
+| CP3 Prototype | 2026-12-11 | `249d91a` | None | Copied the 91 tracked files from the original first-output source commit unchanged into `site/`; later refinements will be separate commits. |
 | CP4 Quality | pending | pending | pending | Pending translation, test, security and review evidence. |
 | CP5 Launch | pending | pending | pending | Blocked on the author's InfinityFree account, public HTTPS URL and deployed checks. |
 
@@ -224,12 +224,16 @@ is none.
 
 ### 5.1 The first version
 
-**First usable output, committed unchanged:** (the commit hash)
+**First usable output, committed unchanged:** `249d91a`
 
-The exact initial prompt:
+The full exact first prompt is in `ai-evidence.md`, Exchange 1. It begins with this exact excerpt:
 
 ```text
-(paste here)
+# Build a Premium Full-Stack Developer Portfolio — Mahdi Jafari
+
+Create a complete, production-quality, responsive personal portfolio website for **Mahdi Jafari**, a full-stack web developer and IT student at KBTU (Kazakhstan-British Technical University), based in Almaty, Kazakhstan.
+
+The website must feel like a professionally art-directed portfolio designed by an experienced product designer, not a generic AI-generated SaaS landing page.
 ```
 
 ### 5.2 Clean-up of the generated code
@@ -239,11 +243,11 @@ looked.
 
 | Looked for | What I found and removed |
 | --- | --- |
-| Unused code | |
-| Placeholder text | |
-| Fabricated claims | |
-| Exposed secrets | |
-| Unnecessary packages | |
+| Unused code | Initial output contains generated UI components; usage audit and removal are part of CP4. |
+| Placeholder text | JobMatch AI is imaginary; the user approved including it only if labelled as a concept/not built. Its preview is generated artwork, not a real product screenshot. |
+| Fabricated claims | The initial vision preview says `YOLOv8 · live`; this is not verified as a live system and will be corrected in CP4. |
+| Exposed secrets | The starter checker W2 found no credentials, `.env`, nested Git folder or key-like value in the initial source snapshot. |
+| Unnecessary packages | The original generated dependency set includes unused UI components/packages; the import/dependency audit and cleanup are pending. |
 
 ---
 
