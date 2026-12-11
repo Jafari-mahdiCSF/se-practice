@@ -1,0 +1,52 @@
+# SIS #05 declaration. Values match report.md and the recorded checker run.
+
+schema: 1
+assignment: "sis-05"
+
+student:
+  name: "Mahdi Jafari"
+  student_id: "24B032230"
+  group: "MON 4PM"
+  github: "Jafari-mahdiCSF"
+
+assistant:
+  tool: "Copilot SDK in VS Code"
+  model: "GPT luna 5.6"
+
+project:
+  name: "Tiny Task Tracker"
+  language: "python"
+  origin: "own"
+  baseline_commit: "fa93ba3"
+
+counts:
+  findings: 8
+  risks: 6
+  risks_confirmed: 4
+  exchanges: 3
+
+decision:
+  pattern: "not-warranted"
+  level: 0
+  top_two: [R2, R1]
+  mitigated: [R1, R2]
+  release: "conditional"
+
+checker:
+  pass: 23
+  fail: 0
+  error: 0
+  commit: "95f43a7"
+  known_fails: []
+
+review_findings:
+  - "R1: project/task_tracker.py accepted blank titles before the fix; test_R1 failed first."
+  - "R2: project/task_tracker.py silently replaced corrupt task data; test_R2 failed first."
+  - "R3: project/task_tracker.py can duplicate task IDs when valid stored IDs contain a gap."
+
+honesty:
+  baseline_unchanged: "yes"
+  review_was_read_only: "yes"
+  runs_unedited: "yes"
+  no_secrets_or_personal_data: "no"
+  ai_usage_disclosed: "yes"
