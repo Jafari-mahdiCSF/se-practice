@@ -1,0 +1,6 @@
+launch-desktop.png status=200 viewport=1440x900 lang=en overflow=0 title="Mahdi Jafari — Developer portfolio"
+lang-en.png status=200 viewport=1440x900 lang=en overflow=0 title="Mahdi Jafari — Developer portfolio"
+lang-ru.png status=200 viewport=1440x900 lang=ru overflow=0 title="Махди Джафари — портфолио разработчика"
+lang-kk.png status=200 viewport=1440x900 lang=kk overflow=0 title="Махди Жафари — әзірлеуші портфолиосы"
+launch-mobile.png status=200 viewport=390x844 lang=en overflow=0 title="Mahdi Jafari — Developer portfolio"
+screenshots written to C:/Users/mahdi/OneDrive/Desktop/se-practice-remote-check/tsis-01/evidence/
