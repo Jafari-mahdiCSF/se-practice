@@ -141,7 +141,7 @@ export function Contact() {
             </p>
             <a
               href={`mailto:${profile.email}`}
-              className="break-all text-lg transition-colors hover:text-primary"
+              className="inline-block break-all py-1 text-lg transition-colors hover:text-primary"
             >
               {profile.email}
             </a>
@@ -186,7 +186,10 @@ export function Footer() {
           <ul className="flex flex-wrap gap-x-5 gap-y-2">
             {SECTIONS.map((id) => (
               <li key={id}>
-                <a href={`#${id}`} className="transition-colors hover:text-foreground">
+                <a
+                  href={`#${id}`}
+                  className="inline-block py-1 transition-colors hover:text-foreground"
+                >
                   {t.nav[id]}
                 </a>
               </li>
