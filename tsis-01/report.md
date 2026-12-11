@@ -105,7 +105,7 @@ is optional: a question you asked me, and the answer, if any.
 | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
 | CP1 Requirements | 2026-12-11 | `2f7b122` | None | Starter copied; baseline and requirements were formalized from the original pre-generation prompt. |
-| CP2 Design | 2026-12-11 | pending | None | Added source diagrams and desktop/mobile wireframes based on the verified component layout and the author's original design prompt. |
+| CP2 Design | 2026-12-11 | `6173b21` | None | Added source diagrams and desktop/mobile wireframes based on the verified component layout and the author's original design prompt. |
 | CP3 Prototype | pending | pending | pending | Pending unchanged source snapshot from the original generated commit. |
 | CP4 Quality | pending | pending | pending | Pending translation, test, security and review evidence. |
 | CP5 Launch | pending | pending | pending | Blocked on the author's InfinityFree account, public HTTPS URL and deployed checks. |
