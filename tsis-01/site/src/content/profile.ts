@@ -1,8 +1,8 @@
 // Edit your public links here. Leave a value as null to show it as "coming soon" instead of a broken link.
 export const profile = {
-  email: "your.email@example.com", // TODO: replace with your real email
-  github: null as string | null, // e.g. "https://github.com/your-username"
-  linkedin: null as string | null, // e.g. "https://www.linkedin.com/in/your-handle"
+  email: "mahdijafari.dev@gmail.com",
+  github: "https://github.com/Jafari-mahdiCSF" as string | null,
+  linkedin: "https://www.linkedin.com/in/mahdi-jafari-csf/" as string | null,
 };
 
 export type ProjectLinks = { live: string | null; repo: string | null };

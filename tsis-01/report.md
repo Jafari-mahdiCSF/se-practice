@@ -16,8 +16,8 @@ grader find your answers by them. You can add rows to any table, but never remov
 | Vibe-coding platform and plan (`free` and its name) | Lovable free plan/free tokens only, confirmed by the author. |
 | Assistant (tool) | Lovable for the first generated version; Copilot SDK in VS Code for this TSIS work. |
 | Exact model (with its version, or `not displayed`) | not displayed by the available project history. |
-| Stack (HTML/CSS/JS, PHP, React..., and any CSS framework) | React, TypeScript, Tailwind CSS, TanStack Start/Router, Vite, Motion, Lucide React. |
-| Languages of the site (Kazakh, Russian, English; a mother tongue in place of one: say which) | English, Russian and Kazakh. The source currently stores Kazakh as `kz` while setting `lang="kk"`; this needs standardizing and testing. |
+| Stack (HTML/CSS/JS, PHP, React..., and any CSS framework) | React, TypeScript, Vite, Tailwind CSS, Motion and Lucide React. The final build path is a static client-rendered SPA; the original TanStack Start/Cloudflare build was removed because it did not emit an InfinityFree-ready `index.html`. |
+| Languages of the site (Kazakh, Russian, English; a mother tongue in place of one: say which) | English (`en`), Russian (`ru`) and Kazakh (`kk`). Existing `portfolio-lang=kz` preferences are migrated to `kk`. |
 | Hosting (InfinityFree, the subdomain) | Not set up yet. The author does not have an InfinityFree account or public URL. |
 
 ---
@@ -94,8 +94,8 @@ At least one criterion per story, in Given / When / Then:
 | Item | Stories / requirements | Priority | Iteration | Status |
 | --- | --- | --- | --- | --- |
 | Requirements and design | US-01 to US-06; FR-01 to FR-08 | must | 1 | Reconstructed from the exact pre-generation Lovable prompt; the report formalization is retrospective. |
-| Prototype refinement | FR-03 to FR-08; NFR-01 to NFR-07 | must | 2 | Initial generation and a later responsive/contact refinement are visible in source history; quality work remains in progress. |
-| Test, review and release | AC-01 to AC-06; NFR-01 to NFR-07 | should | 2 | Planned from the TSIS brief; launch cannot be marked done until the author publishes and checks the site. |
+| Prototype refinement | FR-03 to FR-08; NFR-01 to NFR-07 | must | 2 | Static-host build, language metadata, contact validation, mobile-menu accessibility and truthful project previews implemented locally; author's translation review remains. |
+| Test, review and release | AC-01 to AC-06; NFR-01 to NFR-07 | should | 2 | Local tests and a local browser pass are recorded below; independent user testing, AI review evidence and deployment remain outstanding. |
 
 ### 2.5 Checkpoints
 
@@ -107,7 +107,7 @@ is optional: a question you asked me, and the answer, if any.
 | CP1 Requirements | 2026-12-11 | `2f7b122` | None | Starter copied; baseline and requirements were formalized from the original pre-generation prompt. |
 | CP2 Design | 2026-12-11 | `6173b21` | None | Added source diagrams and desktop/mobile wireframes based on the verified component layout and the author's original design prompt. |
 | CP3 Prototype | 2026-12-11 | `249d91a` | None | Copied the 91 tracked files from the original first-output source commit unchanged into `site/`; later refinements will be separate commits. |
-| CP4 Quality | pending | pending | pending | Pending translation, test, security and review evidence. |
+| CP4 Quality | 2026-12-11 | pending | pending | Implemented a static Vite entry, accessible mobile-menu behavior, `kk` language metadata, translated client-side contact validation and truthful illustrative project labels; 22 unit/component tests pass so far. Review, author translation approval and final evidence are incomplete. |
 | CP5 Launch | pending | pending | pending | Blocked on the author's InfinityFree account, public HTTPS URL and deployed checks. |
 
 ---
@@ -153,9 +153,9 @@ language version exists (`n/a` for an image without text).
 
 ### 3.4 Contact method
 
-The user-approved professional email is the contact method. It avoids publishing a phone number or
-home address and requires no account or form backend. The address itself is intentionally public
-and may receive spam; the author can replace it with a contact form or remove it later.
+The user-approved professional email is public. A client-side form validates name, email and
+message, then opens a prefilled `mailto:` URL; it does not send data to a server or persist the
+visitor's message. The email may receive spam, and the form depends on a configured mail application.
 
 ---
 
@@ -190,10 +190,10 @@ and may receive spam; the author can replace it with a contact form or remove it
 
 | | |
 | --- | --- |
-| Page or component structure | One TanStack route renders a React page composed of Nav, Hero, About, Skills, Projects, Education, Contact and Footer components. |
+| Page or component structure | Vite serves `index.html`; `src/main.tsx` mounts `src/App.tsx`, which composes Nav, Hero, About, Skills, Projects, Education, Contact and Footer. The production output is static files in `dist/`. |
 | Navigation | Same-page anchor links; the responsive menu uses the same section IDs. |
-| Language switching | A React context supplies a centralized dictionary; selecting a language updates React state and the document `lang` without changing the route. |
-| Storage | The selected language is stored in browser `localStorage` under `portfolio-lang`; there is no server-side database. |
+| Language switching | A React context supplies a centralized dictionary; selecting a language updates visible content, the HTML `lang`, page title and metadata without changing the route. |
+| Storage | The selected language is stored in browser `localStorage` under `portfolio-lang`; old `kz` is migrated to `kk`. Storage failures are logged and do not prevent the page from rendering. There is no server-side database. |
 
 ### 4.4 Design decisions
 
@@ -204,6 +204,7 @@ At least two.
 | 1 | Keep a single scrolling page with anchor navigation. | Multiple routes for every section. | A single route matches the original one-page prompt and keeps the experience simple; long-page scrolling requires clear navigation and section headings. |
 | 2 | Keep all translations in a typed shared dictionary. | Duplicate the page once per language. | Shared structure avoids content drift and updates immediately; the dictionary is larger and must be reviewed carefully for completeness. |
 | 3 | Use an abstract code-cube animation and CSS project illustrations. | Use generic stock/AI photos or unverified project screenshots. | Avoids unlicensed or misleading imagery and respects reduced-motion preference; each illustration must be labelled as illustrative, not product evidence. |
+| 4 | Build a static Vite SPA instead of the original Cloudflare Worker server target. | Keep the generated TanStack Start/Nitro server build. | The original build emitted Worker output without a static `index.html`; Vite now emits `dist/index.html` for the required static host. The site still needs a real InfinityFree deployment test. |
 
 ### 4.5 Reused components
 
@@ -212,7 +213,7 @@ is none.
 
 | Component | Where it is used | Licence |
 | --- | --- | --- |
-| React, React DOM, Vite, TanStack Router/Start, Tailwind CSS | Application structure and styling | MIT (verified in installed package metadata). |
+| React, React DOM, Vite, Tailwind CSS | Application structure and styling | MIT (verified in installed package metadata). |
 | TypeScript | Source language and type checking | Apache-2.0 (verified in installed package metadata). |
 | Motion | Page and component animation | MIT (verified in installed package metadata). |
 | Lucide React | Interface icons | ISC (verified in installed package metadata). |
@@ -243,11 +244,12 @@ looked.
 
 | Looked for | What I found and removed |
 | --- | --- |
-| Unused code | Initial output contains generated UI components; usage audit and removal are part of CP4. |
-| Placeholder text | JobMatch AI is imaginary; the user approved including it only if labelled as a concept/not built. Its preview is generated artwork, not a real product screenshot. |
-| Fabricated claims | The initial vision preview says `YOLOv8 · live`; this is not verified as a live system and will be corrected in CP4. |
-| Exposed secrets | The starter checker W2 found no credentials, `.env`, nested Git folder or key-like value in the initial source snapshot. |
-| Unnecessary packages | The original generated dependency set includes unused UI components/packages; the import/dependency audit and cleanup are pending. |
+| Unused code | The active SPA entry imports only the portfolio sections; generated TanStack routes and UI component files remain in the copied source tree. They were not removed in this pass, so repository-level dead-code cleanup is incomplete. |
+| Placeholder text | JobMatch AI is labelled “concept — not built”; its technologies are labelled as planned and its CSS artwork says “Illustrative preview.” |
+| Fabricated claims | Replaced the unverified `YOLOv8 · live` label with “Illustrative preview”; no live system is claimed. |
+| Exposed secrets | The starter checker W2 found no credentials, `.env`, nested Git folder or key-like value in the initial source snapshot. Final checker output is still pending. |
+| Hosting incompatibility | Replaced the Cloudflare Worker build configuration with Vite's static build; a local build produced `dist/index.html` and assets. Public deployment has not been tested. |
+| Unnecessary packages | Legacy generated dependencies remain in `package.json`; the active static bundle does not import the old server entry, but dependency pruning was not completed. |
 
 ---
 
@@ -260,23 +262,23 @@ first four each at least once. Use the columns of your three languages.
 
 | Element | Kind | Kazakh | Russian | English |
 | --- | --- | --- | --- | --- |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
+| Projects navigation | navigation | Жобалар | Проекты | Projects |
+| Mobile menu control | button | Мәзір | Меню | Menu |
+| Contact form submit | button | Хатты дайындау | Подготовить письмо | Prepare email |
+| Name required error | validation | Атыңызды енгізіңіз. | Введите имя. | Enter your name. |
+| Invalid email error | validation | Дұрыс электрондық пошта мекенжайын енгізіңіз. | Введите корректный адрес электронной почты. | Enter a valid email address. |
+| Page title | metadata | Махди Жафари — әзірлеуші портфолиосы | Махди Джафари — портфолио разработчика | Mahdi Jafari — Developer portfolio |
+| JobMatch status | content | Тұжырымдама — жасалмаған | Концепция — не создано | Concept — not built |
+| Footer navigation | navigation | Төменгі навигация | Навигация в подвале | Footer navigation |
 
 ### 6.2 Review and encoding
 
 | | |
 | --- | --- |
-| How I reviewed the translations (and which tools assisted) | |
-| How the switch keeps the visitor on the same page | |
-| `lang` attribute per language | |
-| UTF-8 and Kazakh letters checked on the deployed site | |
+| How I reviewed the translations (and which tools assisted) | Assistant-generated drafts are present. Mahdi's personal review is still required; no human translation review is claimed yet. |
+| How the switch keeps the visitor on the same page | The React context updates component copy and metadata without a navigation or reload; Playwright in the local browser confirmed `ru` and `kk` output while the URL stayed on the same page. |
+| `lang` attribute per language | `en` → `en`; `ru` → `ru`; `kk` → `kk`. The old saved value `kz` is normalized to `kk`. |
+| UTF-8 and Kazakh letters checked on the deployed site | Source declares UTF-8 and local browser output rendered Kazakh text; no deployed site exists yet, so deployed encoding is NOT RUN. |
 
 ---
 
@@ -288,12 +290,12 @@ Every acceptance criterion from §2.3. **Result:** `PASS` or `FAIL`.
 
 | Criterion | Requirement(s) | Test(s) | Result |
 | --- | --- | --- | --- |
-| AC-01 | | | |
-| AC-02 | | | |
-| AC-03 | | | |
-| AC-04 | | | |
-| AC-05 | | | |
-| AC-06 | | | |
+| AC-01 | FR-01 | T-01 | PASS — local browser showed the hero name, role, introduction and actions. |
+| AC-02 | FR-02 | T-02, T-05 | PASS — section anchor changed to `#projects`; local link check found no missing fragment targets. |
+| AC-03 | FR-03, FR-04 | T-03, T-10 | PASS locally — RU/KK content and metadata updated without route change; language preference migration and storage failures are tested. |
+| AC-04 | FR-05, NFR-01 | T-04 | PASS locally — tested 320/768/1440 px; document widths 305/753/1425 px did not exceed the viewports. No physical phone test yet. |
+| AC-05 | FR-07, NFR-05 | T-11 | PASS locally — JobMatch is called a concept, planned technologies are identified, and preview labels are illustrative. |
+| AC-06 | FR-08, NFR-04 | T-06, T-07 | PASS locally for validation and `mailto:` URL construction; actual mail-client handoff and classmate test remain unverified. |
 
 ### 7.2 Executed tests
 
@@ -303,18 +305,18 @@ accessibility, browser compatibility, error handling, deployed-site: all nine at
 
 | ID | Category | Steps | Expected | Observed | Result | Environment |
 | --- | --- | --- | --- | --- | --- | --- |
-| T-01 | | | | | | |
-| T-02 | | | | | | |
-| T-03 | | | | | | |
-| T-04 | | | | | | |
-| T-05 | | | | | | |
-| T-06 | | | | | | |
-| T-07 | | | | | | |
-| T-08 | | | | | | |
-| T-09 | | | | | | |
-| T-10 | | | | | | |
-| T-11 | | | | | | |
-| T-12 | | | | | | |
+| T-01 | navigation | Open local page and inspect named navigation and hero actions. | Main nav and primary links are labelled. | Main navigation, hero and links appeared in the local browser accessibility snapshot. | PASS | VS Code integrated browser, local Vite |
+| T-02 | navigation | Activate “Explore My Work”. | URL targets `#projects`. | URL changed to `/#projects`. | PASS | VS Code integrated browser, local Vite |
+| T-03 | language switching | Choose RU then KZ from the mobile menu. | Visible strings, `<html lang>` and page title update; route remains. | RU set `ru` and Russian title; KZ set `kk` and Kazakh title; same URL. | PASS | VS Code integrated browser, local Vite |
+| T-04 | responsive layout | Set viewport widths 320, 768 and 1440 px; compare document/body width to viewport. | No horizontal overflow. | Widths were 305/753/1425 px for 320/768/1440 px viewports. | PASS | VS Code integrated browser, local Vite |
+| T-05 | links | Check every `href="#..."` target and external-link relationship. | All fragments exist; approved external links use safe `rel`. | No missing fragment targets; four GitHub/LinkedIn links had `rel="noreferrer"`. | PASS | VS Code integrated browser, local Vite |
+| T-06 | forms | Submit the contact form empty. | No handoff; name, email and message errors appear and inputs are invalid. | Three localized error alerts appeared; all corresponding inputs had `aria-invalid=true`. | PASS | VS Code integrated browser, local Vite |
+| T-07 | forms | Run validation boundary and mailto-encoding tests. | Valid boundaries pass; invalid input is rejected; reserved characters are encoded. | 13 focused validation tests passed, including 99/100 name and 1,999/2,000 message boundaries. | PASS | Vitest, local |
+| T-08 | accessibility | Inspect landmarks, navigation names, labelled fields and invalid-state attributes. | Semantic landmarks and controls expose names/states. | Local browser snapshot showed named nav/footer, labelled inputs, dialog and invalid form states. | PASS | VS Code integrated browser, local Vite |
+| T-09 | browser compatibility | Load and exercise the page in the available browser. | Application renders and responds in that browser. | Loaded and interacted successfully in VS Code's Chromium 150. Cross-browser testing was not performed. | PASS (one browser only) | Windows, VS Code integrated browser |
+| T-10 | error handling | Force localStorage read and write methods to throw in component tests. | Site stays usable, uses current/default language and logs the storage error. | Both error paths passed tests; failure did not prevent language state from updating. | PASS | Vitest/jsdom, local |
+| T-11 | links | Inspect the JobMatch entry and all project preview labels. | No fabricated live claim or working URL; previews are marked illustrative. | JobMatch showed “Concept — not built”, planned stack, illustrative preview and no active demo/repository URL. | PASS | Vitest and local browser |
+| T-12 | deployed-site checks | Open and test the public HTTPS URL after hosting. | URL, assets, translations and mobile layout work over HTTPS. | NOT RUN — no InfinityFree account, public URL or deployment evidence has been supplied. | NOT RUN | Not deployed |
 
 ### 7.3 Automated checks
 
@@ -322,10 +324,20 @@ The tool, what it checked, and its real output or score.
 
 | Tool | What it checked | Result |
 | --- | --- | --- |
-| | | |
+| `bun run test` | Contact validation and portfolio navigation/language component tests. | 23 passed / 23 total across 2 files on 2026-12-11. |
+| `bun run typecheck` | TypeScript project, including source and tests. | PASS; `tsc --noEmit` exited 0. |
+| `bun run build` | Static production build. | PASS; Vite emitted `dist/index.html` and assets. Main JS gzip was 125.85 KB and CSS gzip 15.34 KB. |
+| `bun run lint` | Full copied source tree. | FAIL: 5,303 Prettier errors and 7 Fast Refresh warnings across 80 files, largely inherited CRLF formatting. Targeted ESLint on changed files had no errors; one Fast Refresh warning remains in `i18n.tsx`. |
+| Local browser checks | Language switching, links, layout and form feedback. | PASS for the observed checks above. This is not a public-site or cross-browser test. |
+| `bun audit` | Dependency SCA across the lockfile. | First run found a high `ws` and low `minimatch` advisory; `bun audit fix` updated transitive versions within ranges. Re-run checked 546 packages and found no vulnerabilities. |
+| DAST | Dynamic scan of the deployed app. | NOT RUN — no public deployment exists. Local browser interaction tests are not represented as a DAST scan. |
 
 ```text
-(paste here)
+Vitest: Test Files 2 passed (2); Tests 23 passed (23).
+TypeScript: tsc --noEmit (exit code 0).
+Vite: dist/index.html 1.30 kB; main JS 382.21 kB (125.85 kB gzip);
+CSS 90.59 kB (15.34 kB gzip); build completed successfully.
+bun audit: No vulnerabilities found (checked 546 packages).
 ```
 
 ### 7.4 Manual user test
@@ -334,18 +346,19 @@ With at least one other person. Their role, not their name.
 
 | Tester (role) | What they tried | What they found | What I corrected |
 | --- | --- | --- | --- |
-| | | | |
+| Not run | The required classmate test has not happened yet. | No result is available. | Pending a real participant and author-recorded result; do not mark as passed. |
 
 ### 7.5 Security and dependability
 
 | Area | Status | Evidence |
 | --- | --- | --- |
-| HTTPS | | |
-| Input validation | | |
-| Secret handling | | |
-| Authentication (`none`, or the threat model) | | |
-| Graceful failure | | |
-| Backup of source files | | |
+| HTTPS | NOT RUN | No public host or HTTPS URL yet. |
+| Input validation | PASS locally | Client-side required, length and email checks; unit tests cover boundaries. Client checks are not a server security boundary. |
+| Secret handling | PASS in baseline only | Initial checker W2 found no secret-like value. Re-run the supplied checker on the final tree before release. |
+| SAST / SCA / DAST | PARTIAL | TypeScript, targeted ESLint and `bun audit` were run; two transitive audit findings were fixed. A deployed dynamic scan was not run because no public site exists. |
+| Authentication (`none`, or the threat model) | none | Public static content only; no accounts or private data. |
+| Graceful failure | PARTIAL | Storage failures are caught and logged; invalid form input is explained. `mailto:` depends on a visitor-configured email app and has no delivery confirmation. |
+| Backup of source files | PASS | Source and earlier checkpoints are in Git history; final release commit/tag still needs to be created and pushed. |
 
 ---
 
@@ -357,10 +370,10 @@ What the assistant received, instead of a vague prompt.
 
 | Context | How I gave it |
 | --- | --- |
-| Requirements | |
-| Repository map | |
-| Constraints | |
-| Relevant files | |
+| Requirements | The complete TSIS #01 brief, required checkpoints, AC-01–AC-06 and evidence rules were supplied in the task context. |
+| Repository map | The assistant inspected `tsis-01/site/`, its `src/components/portfolio/`, `src/content/`, `src/test/`, Vite config, package scripts, design sources and supplied Python checker. |
+| Constraints | Preserve the first-output commit; use truthful author-approved content; no student ID, address, phone, grades, documents, credentials, paid services or fabricated test evidence; deploy only to the author's free HTTPS host. |
+| Relevant files | `site/src/components/portfolio/`, `site/src/content/translations.ts`, `site/src/content/profile.ts`, `site/index.html`, `site/vite.config.ts`, `site/package.json`, `design/`, and `tests/`. |
 
 ### 8.2 The agentic review
 
@@ -368,7 +381,13 @@ The prompt you sent the reviewing agent, exactly. It reviews the code against yo
 security, accessibility and maintainability.
 
 ```text
-(paste here)
+Read-only review request used by Copilot in this session:
+
+Review the changed TSIS #01 portfolio source against the supplied acceptance criteria and
+privacy constraints. Inspect correctness/naming, security/privacy, maintainability, tests,
+accessibility and failure handling. Return concrete findings with evidence and mark each
+confirmed, plausible or unsupported. Do not edit files. Do not infer that hosting, translation
+review, user testing or deployment has happened unless there is recorded evidence.
 ```
 
 ### 8.3 Suggestions and decisions
@@ -377,11 +396,11 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | # | Suggestion | Decision | Reason | Evidence |
 | --- | --- | --- | --- | --- |
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
-| 4 | | | | |
-| 5 | | | | |
+| 1 | Replace the Cloudflare Worker build target with static Vite output for InfinityFree. | accepted | The original build did not produce a root `index.html`; the current build does. | `site/vite.config.ts`; `bun run build` output. |
+| 2 | Standardize Kazakh to `kk` and migrate old `kz` storage values. | accepted | The old key conflicted with the HTML language standard; current unit/browser checks cover `kk` and migration. | `site/src/content/translations.ts`, `site/src/components/portfolio/i18n.tsx`, tests. |
+| 3 | Remove the unverified `YOLOv8 · live` label and mark project previews/JobMatch honestly. | accepted | The preview is CSS artwork and JobMatch is not built. | `site/src/components/portfolio/ProjectPreviews.tsx`, `Projects.tsx`, and `translations.ts`. |
+| 4 | Restore mobile-menu focus only after the exit animation completes. | corrected | The first implementation restored focus during effect cleanup while the modal was exiting. Focus now returns through `AnimatePresence.onExitComplete`; verified in the local browser. | `site/src/components/portfolio/Nav.tsx`; local browser Escape check. |
+| 5 | Add a server-backed contact endpoint to confirm message delivery. | rejected | The assignment and privacy scope do not allow a backend or storage; keep the validated `mailto:` handoff and disclose its delivery limitation. | `contactValidation.ts`, `Contact.tsx`, and §7.5. |
 
 ---
 
@@ -391,12 +410,12 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | | |
 | --- | --- |
-| Public URL (https://…) | |
-| Final commit | |
-| Release tag | |
-| Launch date | |
-| Hosting limitations | |
-| Known limitations | |
+| Public URL (https://…) | NOT SET UP — no public URL supplied. |
+| Final commit | Pending final checkpoint commit. |
+| Release tag | Not created. |
+| Launch date | Not launched. |
+| Hosting limitations | The author must create the free InfinityFree account/subdomain, enable HTTPS and upload `site/dist/`; credentials must not be shared. |
+| Known limitations | Not publicly deployed; translations still need the author's review; classmate test and final launch screenshots are missing; full-tree lint is failing as recorded in §7.3. |
 
 ### 9.2 Checks on the deployed site
 
@@ -404,11 +423,11 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | Check | Result | Note |
 | --- | --- | --- |
-| Every language | | |
-| Every navigation path | | |
-| Every asset (images, fonts, styles) | | |
-| Every form | | |
-| Mobile layout | | |
+| Every language | NOT RUN | No public URL. |
+| Every navigation path | NOT RUN | No public URL. Local fragment checks passed. |
+| Every asset (images, fonts, styles) | NOT RUN | No public URL. Local Vite build emitted required files. |
+| Every form | NOT RUN | No public URL. Local validation passed; mail-client handoff not tested. |
+| Mobile layout | NOT RUN | No public URL. Local viewport measurements are in §7.2. |
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
@@ -416,7 +435,8 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| | |
+| Deployment and HTTPS checks | Not possible until the author publishes the static build to their own free host; don't convert this blocker into a pass. |
+| Full-tree lint | The copied generated tree has 5,303 formatting errors and 7 warnings; resolving all unrelated files is outside this focused CP4 change. |
 
 ---
 

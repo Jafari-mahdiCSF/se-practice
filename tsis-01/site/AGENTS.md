@@ -1,35 +1,70 @@
-<!-- LOVABLE:BEGIN -->
-> [!IMPORTANT]
-> This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
-> published git history — force pushing, or rebasing/amending/squashing commits
-> that are already pushed — as it rewrites history on Lovable's side and the
-> user will likely lose their project history.
->
-> Commits you push to the connected branch sync back to Lovable and show up in
-> the editor, so keep the branch in a working state.
+# AGENTS.md — working agreement for this site
 
-## What Lovable manages
+## Scope
 
-Rules outside this block are the project's own. Change the pieces below in
-Lovable, not by hand. With the [Lovable MCP](https://mcp.lovable.dev)
-connected, `send_message` asks Lovable to do it; otherwise ask the user to
-use the editor.
+`tsis-01/site/` is Mahdi Jafari's public, one-page, three-language portfolio. It is a **static**
+React + TypeScript + Vite + Tailwind client-rendered site that is uploaded to a free InfinityFree
+subdomain. Nothing else belongs here: no server routes, no database, no analytics, no cookies, no
+backend contact endpoint, no paid service.
 
-- **Database.** Do not add or edit `supabase/migrations/` or `drizzle/`.
-  Ask Lovable to change the schema.
-- **Generated files.** Do not edit a file whose header says it is automatically
-  generated.
-- **AI gateway.** Keep model calls on Lovable's gateway, and keep
-  `LOVABLE_API_KEY` out of browser code.
-- **Connectors.** Lovable provides native connectors. `list_connectors` shows
-  which are enabled; `get_connector_setup_url` only returns the dashboard link. When a
-  connector is enabled, calls go through the connector gateway and need
-  `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
-  own key and store it in Secrets.
-- **Secrets.** Lovable manages them. Do not put secret values in the repo.
-<!-- LOVABLE:END -->
+Public content allowed: name, role, education at KBTU, skills, project descriptions, a contact
+e-mail and profile links the author approved. Never add a student ID, home address, phone number,
+grades, documents, credentials or another person's data.
 
-## Project rules
-- All visible text lives in src/content/translations.ts (en/ru/kz share one typed shape); components read it via useI18n. Why: three-language support is mandatory.
-- Editable links, skills and project tech live in src/content/profile.ts; a null URL renders via LinkOrSoon as "coming soon". Why: no broken or fake links.
-- Animations use the `motion` package and respect useReducedMotion. Why: one lightweight animation library.
+## Commands
+
+Run from `tsis-01/site/`:
+
+| Purpose | Command |
+| --- | --- |
+| Install dependencies | `bun install` |
+| Development server | `bun run dev` |
+| Unit and component tests | `bun run test` |
+| Type check | `bun run typecheck` |
+| Lint | `bun run lint` |
+| Production build (what gets deployed) | `bun run build` → `dist/` |
+| Preview the production build | `bun run preview` |
+| Deploy | Upload the **contents** of `dist/` to the host's `htdocs` root over HTTPS. |
+
+## Conventions
+
+- `src/main.tsx` mounts `src/App.tsx`; compose page sections in `App.tsx` and reuse the shared
+  components in `src/components/portfolio/`.
+- All user-facing text — navigation, buttons, form validation messages, accessible names and page
+  metadata — belongs in `src/content/translations.ts` for `en`, `ru` and `kk`. No hard-coded copy
+  in components. Keep the dictionary keys and the `Dict` type aligned; `ru` and `kk` are typed
+  against `Dict` so a missing key fails `bun run typecheck`.
+- Kazakh is `kk` (never `kz`) and is written in Cyrillic; `document.documentElement.lang` must match
+  the selected language. Files are UTF-8 without a BOM.
+- Public profile data and project links belong in `src/content/profile.ts`. Use `null` when a URL is
+  not real; never invent a destination, metric or live status.
+- Semantic HTML first: one `main`, labelled `nav`/`footer`, real headings, `<img alt>` or
+  `aria-hidden` decoration. Keyboard reachable, visible focus, 40 px minimum touch targets.
+- The contact form validates in the browser only and builds a `mailto:` URL. Never send or persist
+  form data.
+- Label CSS-built project imagery as illustrative and never describe an unbuilt concept as a
+  working product.
+- Keep animations non-essential and honour `prefers-reduced-motion`.
+- Commit messages start `tsis-01: CP<n>`; never commit `node_modules/`, `dist/`, `.env` or keys.
+
+## Acceptance criteria
+
+The site is done when all of these hold:
+
+- **AC-01** the hero shows name, role, introduction and the two primary actions.
+- **AC-02** every section link resolves to an existing `#section` target.
+- **AC-03** switching EN/RU/KZ updates all visible strings, `document.title` and `<html lang>`
+  without a page reload.
+- **AC-04** no horizontal overflow at 320 / 768 / 1440 px and controls stay reachable.
+- **AC-05** JobMatch AI is labelled a concept and no unbuilt project links out as live.
+- **AC-06** the contact form blocks empty and invalid input with translated messages and never
+  stores visitor data.
+
+Definition of done for a change: `bun run typecheck`, `bun run test` and `bun run build` pass, the
+three languages are complete, and the privacy rules above are respected.
+- `src/main.tsx` mounts `src/App.tsx`; compose page sections in `App.tsx` and reuse shared UI components in `src/components/portfolio/`.
+- All user-facing content, including accessible names, form errors, and page metadata, belongs in `src/content/translations.ts` for `en`, `ru`, and `kk`. Keep dictionary keys and types aligned.
+- Public profile data and project links belong in `src/content/profile.ts`. Use `null` when a URL is not real; never invent a destination.
+- The contact form validates in the browser and only builds a `mailto:` URL. Do not send or persist form data.
+- Label CSS-built project imagery as illustrative, and do not describe an unbuilt concept as a working product.
+- Keep animations non-essential and honor the reduced-motion preference.

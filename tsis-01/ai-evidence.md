@@ -308,8 +308,69 @@ This is an AI-written evaluation draft for the author to verify. The first outpu
 
 ---
 
-## Exchanges 2–6
+## Exchange 2 — Read-only quality and security review
 
-Add real, unedited prompts, complete responses and the author's evaluations for planning, testing,
-debugging, refactoring and review. Do not fill these sections with prompts or responses that were
-not actually exchanged.
+| | |
+| --- | --- |
+| Phase | review |
+| Tool and model | Copilot SDK in VS Code; exact model not displayed |
+| Date | 2026-12-11 |
+| Context given | The TSIS #01 acceptance criteria, privacy constraints, changed portfolio source, local test/build output and dependency audit output. This was the assistant's review in this session, not a separate external service. |
+
+### Prompt
+
+```text
+Review the changed TSIS #01 portfolio source against the supplied acceptance criteria and
+privacy constraints. Inspect correctness/naming, security/privacy, maintainability, tests,
+accessibility and failure handling. Return concrete findings with evidence and mark each
+confirmed, plausible or unsupported. Do not edit files. Do not infer that hosting, translation
+review, user testing or deployment has happened unless there is recorded evidence.
+```
+
+### Response
+
+**Confirmed findings**
+
+1. The original Cloudflare Worker build target did not provide the static root `index.html`
+   required by the chosen shared host. The Vite configuration and client entry now produce
+   `dist/index.html`; the local production build passed. Public hosting is still unverified.
+2. The former `kz` preference did not match Kazakh's required `kk` document language. The
+   translation dictionary now uses `kk` and migrates a saved `kz` value. Tests and local browser
+   checks observed the `kk` attribute and title.
+3. The old preview said `YOLOv8 · live` without evidence and JobMatch was presented as built.
+   The copy now marks all CSS mockups illustrative, JobMatch as not built, and its stack as
+   planned. A component test verifies the misleading live label is absent.
+4. The mobile navigation did not handle Escape or constrain keyboard focus. It now traps Tab
+   within the modal, closes on Escape, and restores focus after the exit animation. Unit checks
+   cover opening/closing; the local browser confirmed focus returns to the menu trigger.
+5. The old contact area had no input validation. The new form validates name/email/message,
+   encodes the mailto output, reports field errors accessibly and sends no data to a server.
+   Boundary and component tests passed. Actual email-client delivery was not tested.
+6. The first dependency audit found a high-severity `ws` and a low-severity `minimatch` advisory.
+   `bun audit fix` updated transitive versions within declared ranges; the repeat audit checked
+   546 packages and found no vulnerabilities.
+
+**Plausible finding:** Kazakh and Russian wording may still need correction by a fluent human.
+The author has not yet confirmed translation review, so no linguistic approval is claimed.
+
+**Unsupported claim:** Cross-browser compatibility, real-device layout and deployed HTTPS
+behavior cannot be concluded from a local VS Code Chromium run.
+
+**Suggestion decisions:** The static build, language normalization, truthful preview labels and
+validated contact form were accepted. Focus restoration was corrected to happen after the modal
+exit animation and verified in a real browser. A server-backed contact endpoint was rejected:
+it would add data collection outside this assignment's privacy/scope constraints. Keep the
+mailto limitation explicit.
+
+### My evaluation
+
+This was a read-only review of the current CP4 working tree. Findings 1–6 were checked against
+the recorded earlier source/build state, current diffs, local tests and audit output. The code
+changes are in the working tree but have not yet been checkpoint-committed. The reviewer did not
+verify the author's translations, classmate testing, screenshots or a public deployment.
+
+## Exchanges 3–6
+
+Still required: genuine planning, testing, debugging and refactoring exchanges. Do not fabricate
+prompts, model names, responses or outcomes. The author must capture complete real exchanges
+before claiming the six-exchange requirement is satisfied.

@@ -29,7 +29,7 @@ export function HeroObject() {
   }, [reduce, mx, my]);
 
   return (
-    <div className="relative mx-auto aspect-square w-full max-w-[520px] [perspective:1200px]" aria-hidden="true">
+    <div className="relative mx-auto aspect-square w-full max-w-[520px] [container-type:inline-size] [perspective:1200px]" aria-hidden="true">
       <motion.div className="bg-glow absolute inset-0" animate={reduce ? {} : { scale: [1, 1.12, 1], opacity: [0.7, 1, 0.7] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }} />
       <motion.div className="absolute inset-0 [transform-style:preserve-3d]" style={{ rotateX: rx, rotateY: ry }}>
         {[0, 1, 2].map((i) => (
@@ -43,7 +43,7 @@ export function HeroObject() {
             <span className="absolute -top-1 left-1/2 size-2 rounded-full bg-primary shadow-[0_0_20px_var(--primary)]" />
           </motion.div>
         ))}
-        <div className="absolute left-1/2 top-1/2 [--h:5.5rem] sm:[--h:7.5rem] [transform-style:preserve-3d]">
+        <div className="absolute left-1/2 top-1/2 [--h:23cqw] [transform-style:preserve-3d]">
           <div className="animate-spin-3d [transform-style:preserve-3d]">
             {FACES.map((tf, i) => (
               <div
