@@ -1,0 +1,41 @@
+diff --git a/week-13/app/src/availability.js b/week-13/app/src/availability.js
+index dee32d6..dadaa1a 100644
+--- a/week-13/app/src/availability.js
++++ b/week-13/app/src/availability.js
+@@ -61,7 +61,7 @@ export function decideAvailability(request) {
+     return {
+       isAvailable: false,
+       reasonCode: reasonCode,
+-      message: "Duration is " + durationMinutes + " minutes; the maximum is 120 minutes."
++      message: durationMinutes + " minutes is too long: a booking can last at most 120 minutes. Choose 120 or less."
+     };
+   }
+   if (reasonCode === "room_blocked") {
+diff --git a/week-13/app/src/availability.test.js b/week-13/app/src/availability.test.js
+index 2e2c687..0bad1d8 100644
+--- a/week-13/app/src/availability.test.js
++++ b/week-13/app/src/availability.test.js
+@@ -80,6 +80,23 @@ describe("Week 12 contract T1-T8", () => {
+   });
+ });
+ 
++describe("duration feedback boundaries", () => {
++  test("C3: 121 minutes remains too_long and explains the limit", () => {
++    const decision = check("11:30", "121");
++    expect(decision.reasonCode).toBe("too_long");
++    expect(decision.message).toBe(
++      "121 minutes is too long: a booking can last at most 120 minutes. Choose 120 or less."
++    );
++  });
++
++  test("C2: exactly 120 minutes remains available", () => {
++    expect(check("11:30", "120")).toMatchObject({
++      isAvailable: true,
++      reasonCode: "available"
++    });
++  });
++});
++
+ describe("input boundaries", () => {
+   test("rejects fractional duration and a request that ends after 24:00", () => {
+     expect(check("11:30", "30.5").reasonCode).toBe("invalid_time");
