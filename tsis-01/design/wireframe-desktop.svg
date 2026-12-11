@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Desktop portfolio wireframe</title>
+  <desc id="desc">Low-fidelity desktop layout with navigation, hero, and five portfolio sections.</desc>
+  <rect width="1200" height="900" fill="#fff"/>
+  <g fill="none" stroke="#222" stroke-width="2">
+    <rect x="50" y="28" width="1100" height="58"/>
+    <rect x="50" y="112" width="650" height="295"/>
+    <rect x="730" y="112" width="420" height="295"/>
+    <rect x="50" y="435" width="1100" height="120"/>
+    <rect x="50" y="575" width="1100" height="95"/>
+    <rect x="50" y="690" width="1100" height="95"/>
+    <rect x="50" y="805" width="1100" height="60"/>
+  </g>
+  <g fill="#222" font-family="Arial, sans-serif" font-size="18">
+    <text x="70" y="64">MAHDI.JAFARI</text>
+    <text x="500" y="64">About   Skills   Projects   Education   Contact   EN / RU / KZ</text>
+    <text x="78" y="156">HERO: availability, headline, name and role</text>
+    <text x="78" y="200">Short introduction and primary / secondary actions</text>
+    <text x="78" y="244">GitHub and LinkedIn links</text>
+    <text x="785" y="257">Decorative 3D-inspired visual</text>
+    <text x="78" y="482">ABOUT: biography, approach, interests, location and study</text>
+    <text x="78" y="622">SKILLS: four grouped technology lists</text>
+    <text x="78" y="737">PROJECTS: three varied previews and descriptions</text>
+    <text x="78" y="842">EDUCATION / CONTACT / FOOTER follow below the fold</text>
+  </g>
+</svg>

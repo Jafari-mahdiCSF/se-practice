@@ -1,0 +1,25 @@
+flowchart LR
+  Visitor --> Browser
+  Browser --> Route["Single-page route"]
+  Route --> Provider["I18nProvider"]
+  Provider --> Page["Portfolio page"]
+  Page --> Nav["Nav + language selector"]
+  Page --> Hero["Hero"]
+  Page --> About["About"]
+  Page --> Skills["Skills"]
+  Page --> Projects["Projects"]
+  Page --> Education["Education"]
+  Page --> Contact["Contact + footer"]
+  Nav --> I18n["Translation dictionary"]
+  Hero --> I18n
+  About --> I18n
+  Skills --> I18n
+  Projects --> I18n
+  Education --> I18n
+  Contact --> I18n
+  Skills --> Profile["Profile data"]
+  Projects --> Profile
+  Hero --> Profile
+  Contact --> Profile
+  Page --> Motion["Motion animations"]
+  Page --> Styles["Tailwind + custom CSS"]

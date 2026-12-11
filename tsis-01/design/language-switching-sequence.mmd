@@ -1,0 +1,16 @@
+sequenceDiagram
+  actor Visitor
+  participant Selector as Language selector
+  participant Provider as I18nProvider
+  participant Dictionary as Translation dictionary
+  participant Storage as Browser localStorage
+  participant UI as Portfolio components
+  Visitor->>Selector: Select RU
+  Selector->>Provider: setLang("ru")
+  Provider->>Storage: Save "ru" as portfolio-lang
+  Provider->>Dictionary: Read Russian translations
+  Dictionary-->>Provider: Return translated strings
+  Provider->>UI: Re-render with RU content
+  Provider->>Provider: Set document lang to "ru"
+  UI-->>Visitor: Show Russian page at the same section
+  Note over Visitor,UI: No route change or full-page reload

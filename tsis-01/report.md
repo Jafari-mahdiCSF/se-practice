@@ -105,7 +105,7 @@ is optional: a question you asked me, and the answer, if any.
 | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
 | CP1 Requirements | 2026-12-11 | `2f7b122` | None | Starter copied; baseline and requirements were formalized from the original pre-generation prompt. |
-| CP2 Design | pending | pending | pending | Pending design source and wireframe work. |
+| CP2 Design | 2026-12-11 | pending | None | Added source diagrams and desktop/mobile wireframes based on the verified component layout and the author's original design prompt. |
 | CP3 Prototype | pending | pending | pending | Pending unchanged source snapshot from the original generated commit. |
 | CP4 Quality | pending | pending | pending | Pending translation, test, security and review evidence. |
 | CP5 Launch | pending | pending | pending | Blocked on the author's InfinityFree account, public HTTPS URL and deployed checks. |
@@ -164,29 +164,36 @@ and may receive spam; the author can replace it with a contact form or remove it
 ### 4.1 Sitemap and wireframes
 
 ```text
-(paste here)
+/
+|-- #top Hero
+|-- #about About
+|-- #skills Skills
+|-- #projects Projects (TaskFlow, JobMatch concept, computer vision)
+|-- #education Education
+|-- #contact Contact
+`-- Footer
 ```
 
 | Wireframe | File in `design/` |
 | --- | --- |
-| Desktop | |
-| Mobile | |
+| Desktop | `design/wireframe-desktop.svg` |
+| Mobile | `design/wireframe-mobile.svg` |
 
 ### 4.2 Diagrams
 
 | Diagram | Kind | File in `design/` |
 | --- | --- | --- |
-| Behaviour | use-case or sequence | |
-| Structure | component or class | |
+| Behaviour | sequence | `design/language-switching-sequence.mmd`; original rendered diagram: `design/uml-language-sequence-original.svg` |
+| Structure | component | `design/component-architecture.mmd`; original rendered diagram: `design/uml-architecture-original.svg` |
 
 ### 4.3 Architecture
 
 | | |
 | --- | --- |
-| Page or component structure | |
-| Navigation | |
-| Language switching | |
-| Storage | |
+| Page or component structure | One TanStack route renders a React page composed of Nav, Hero, About, Skills, Projects, Education, Contact and Footer components. |
+| Navigation | Same-page anchor links; the responsive menu uses the same section IDs. |
+| Language switching | A React context supplies a centralized dictionary; selecting a language updates React state and the document `lang` without changing the route. |
+| Storage | The selected language is stored in browser `localStorage` under `portfolio-lang`; there is no server-side database. |
 
 ### 4.4 Design decisions
 
@@ -194,8 +201,9 @@ At least two.
 
 | # | Decision | Alternative considered | Trade-off |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
+| 1 | Keep a single scrolling page with anchor navigation. | Multiple routes for every section. | A single route matches the original one-page prompt and keeps the experience simple; long-page scrolling requires clear navigation and section headings. |
+| 2 | Keep all translations in a typed shared dictionary. | Duplicate the page once per language. | Shared structure avoids content drift and updates immediately; the dictionary is larger and must be reviewed carefully for completeness. |
+| 3 | Use an abstract code-cube animation and CSS project illustrations. | Use generic stock/AI photos or unverified project screenshots. | Avoids unlicensed or misleading imagery and respects reduced-motion preference; each illustration must be labelled as illustrative, not product evidence. |
 
 ### 4.5 Reused components
 
@@ -204,7 +212,11 @@ is none.
 
 | Component | Where it is used | Licence |
 | --- | --- | --- |
-| | | |
+| React, React DOM, Vite, TanStack Router/Start, Tailwind CSS | Application structure and styling | MIT (verified in installed package metadata). |
+| TypeScript | Source language and type checking | Apache-2.0 (verified in installed package metadata). |
+| Motion | Page and component animation | MIT (verified in installed package metadata). |
+| Lucide React | Interface icons | ISC (verified in installed package metadata). |
+| Space Grotesk, Inter Tight, JetBrains Mono | Typography loaded from Google Fonts | Google Fonts service; each font's upstream licence applies. The remote font request is disclosed as a privacy/performance consideration. |
 
 ---
 
