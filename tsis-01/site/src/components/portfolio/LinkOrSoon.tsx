@@ -11,7 +11,7 @@ export function LinkOrSoon({ href, label, soon, className }: { href: string | nu
     );
   }
   return (
-    <a href={href} target="_blank" rel="noreferrer" className={cn("group inline-flex items-center gap-1 transition-colors hover:text-primary", className)}>
+    <a href={href} target="_blank" rel="noreferrer" className={cn("group inline-flex items-center gap-1 py-1 transition-colors hover:text-primary", className)}>
       {label}
       <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
     </a>

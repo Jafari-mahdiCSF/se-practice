@@ -196,7 +196,7 @@ export function Footer() {
             ))}
           </ul>
         </nav>
-        <a href="#top" className="group inline-flex items-center gap-2 hover:text-foreground">
+        <a href="#top" className="group inline-flex items-center gap-2 py-1 hover:text-foreground">
           {t.footer.top}{" "}
           <ArrowUp className="size-4 transition-transform group-hover:-translate-y-1" />
         </a>
