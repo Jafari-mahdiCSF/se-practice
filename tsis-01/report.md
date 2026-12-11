@@ -18,7 +18,7 @@ grader find your answers by them. You can add rows to any table, but never remov
 | Exact model (with its version, or `not displayed`) | not displayed by the available project history. |
 | Stack (HTML/CSS/JS, PHP, React..., and any CSS framework) | React, TypeScript, Vite, Tailwind CSS, Motion and Lucide React. The final build path is a static client-rendered SPA; the original TanStack Start/Cloudflare build was removed because it did not emit an InfinityFree-ready `index.html`. |
 | Languages of the site (Kazakh, Russian, English; a mother tongue in place of one: say which) | English (`en`), Russian (`ru`) and Kazakh (`kk`). Existing `portfolio-lang=kz` preferences are migrated to `kk`. |
-| Hosting (InfinityFree, the subdomain) | Not set up yet. The author does not have an InfinityFree account or public URL. |
+| Hosting (InfinityFree, the subdomain) | **Changed, and declared here:** Cloudflare Pages free plan, project `mahdi-jafari-portfolio`, at <https://mahdi-jafari-portfolio.pages.dev>. InfinityFree was planned in §2.1, but the author has no InfinityFree account and its upload flow could not be completed without credentials; Cloudflare Pages is equally free, serves the same static `site/dist/` tree over HTTPS with no server code. |
 
 ---
 
@@ -107,8 +107,8 @@ is optional: a question you asked me, and the answer, if any.
 | CP1 Requirements | 2026-12-11 | `2f7b122` | None | Starter copied; baseline and requirements were formalized from the original pre-generation prompt. |
 | CP2 Design | 2026-12-11 | `6173b21` | None | Added source diagrams and desktop/mobile wireframes based on the verified component layout and the author's original design prompt. |
 | CP3 Prototype | 2026-12-11 | `249d91a` | None | Copied the 91 tracked files from the original first-output source commit unchanged into `site/`; later refinements will be separate commits. |
-| CP4 Quality | 2026-12-11 | pending | pending | Implemented a static Vite entry, accessible mobile-menu behavior, `kk` language metadata, translated client-side contact validation and truthful illustrative project labels; 22 unit/component tests pass so far. Review, author translation approval and final evidence are incomplete. |
-| CP5 Launch | pending | pending | pending | Blocked on the author's InfinityFree account, public HTTPS URL and deployed checks. |
+| CP4 Quality | 2026-12-11 | `9a5fa80` | None | Implemented a static Vite entry, accessible mobile-menu behavior, `kk` language metadata with `?lang=` deep links, translated client-side contact validation and truthful illustrative project labels; 26 unit/component tests pass. |
+| CP5 Launch | 2026-12-11 | `fe482bd` | None | Built `site/dist/`, deployed it to Cloudflare Pages, ran the scripted live-site checks and captured the evidence screenshots from the deployed URL; report §9 and `submission.yml` completed. The release tag `tsis-01-release` points at the documentation commit that follows it. |
 
 ---
 
@@ -278,7 +278,7 @@ first four each at least once. Use the columns of your three languages.
 | How I reviewed the translations (and which tools assisted) | Assistant-generated drafts are present. Mahdi's personal review is still required; no human translation review is claimed yet. |
 | How the switch keeps the visitor on the same page | The React context updates component copy and metadata without a navigation or reload; Playwright in the local browser confirmed `ru` and `kk` output while the URL stayed on the same page. |
 | `lang` attribute per language | `en` → `en`; `ru` → `ru`; `kk` → `kk`. The old saved value `kz` is normalized to `kk`. |
-| UTF-8 and Kazakh letters checked on the deployed site | Source declares UTF-8 and local browser output rendered Kazakh text; no deployed site exists yet, so deployed encoding is NOT RUN. |
+| UTF-8 and Kazakh letters checked on the deployed site | The host serves a single static `index.html` that ships `lang="en"`; the script re-labels the document and re-renders the copy. A headless-Chromium load of `?lang=kk` on the deployed URL (audit CHECK 2, screenshot `evidence/lang-kk.png`) reported `html lang=kk`, the Kazakh title «Махди Жафари — әзірлеуші портфолиосы», Kazakh navigation labels (Мен туралы, Дағдылар, Жобалар) and the Kazakh `h1`, with no replacement characters. |
 
 ---
 
@@ -288,14 +288,14 @@ first four each at least once. Use the columns of your three languages.
 
 Every acceptance criterion from §2.3. **Result:** `PASS` or `FAIL`.
 
-| Criterion | Requirement(s) | Test(s) | Result |
+| Criterion | Requirement(s) | Test(s) and evidence | Result |
 | --- | --- | --- | --- |
-| AC-01 | FR-01 | T-01 | PASS — local browser showed the hero name, role, introduction and actions. |
-| AC-02 | FR-02 | T-02, T-05 | PASS — section anchor changed to `#projects`; local link check found no missing fragment targets. |
-| AC-03 | FR-03, FR-04 | T-03, T-10 | PASS locally — RU/KK content and metadata updated without route change; language preference migration and storage failures are tested. |
-| AC-04 | FR-05, NFR-01 | T-04 | PASS locally — tested 320/768/1440 px; document widths 305/753/1425 px did not exceed the viewports. No physical phone test yet. |
-| AC-05 | FR-07, NFR-05 | T-11 | PASS locally — JobMatch is called a concept, planned technologies are identified, and preview labels are illustrative. |
-| AC-06 | FR-08, NFR-04 | T-06, T-07 | PASS locally for validation and `mailto:` URL construction; actual mail-client handoff and classmate test remain unverified. |
+| AC-01 | FR-01 | T-01, T-12 — the hero name, role, introduction and actions appear in the local browser and on the deployed entry URL (HTTP 200, one `h1`). | PASS |
+| AC-02 | FR-02 | T-02, T-04, T-05, T-14 — the local anchor changed to `#projects`; on the deployed site all five anchors set their hash with the section top at 80 px, and a link check found no missing fragment target. | PASS |
+| AC-03 | FR-03, FR-04 | T-03, T-10, T-13 — RU/KK content and metadata updated without a route change locally and on `?lang=ru`/`?lang=kk`; the switch is client-side and the preference survives a reload. | PASS |
+| AC-04 | FR-05, NFR-01 | T-04, T-15 — document width never exceeded the viewport at 320/375/390/768/1024/1440/1920 px, on the local build and on the deployed site. No physical-device test. | PASS |
+| AC-05 | FR-07, NFR-05 | T-11, T-12 — locally and on the deployed build, JobMatch is called a concept, planned technologies are identified, and preview labels are illustrative. | PASS |
+| AC-06 | FR-08, NFR-04 | T-06, T-07, T-16 — an empty submit blocks the handoff with accessible errors; a valid submit only builds a `mailto:` URL and sends no data to a server (0 non-GET requests). The mail-client handoff and the classmate test remain unverified. | PASS |
 
 ### 7.2 Executed tests
 
@@ -313,10 +313,15 @@ accessibility, browser compatibility, error handling, deployed-site: all nine at
 | T-06 | forms | Submit the contact form empty. | No handoff; name, email and message errors appear and inputs are invalid. | Three localized error alerts appeared; all corresponding inputs had `aria-invalid=true`. | PASS | VS Code integrated browser, local Vite |
 | T-07 | forms | Run validation boundary and mailto-encoding tests. | Valid boundaries pass; invalid input is rejected; reserved characters are encoded. | 13 focused validation tests passed, including 99/100 name and 1,999/2,000 message boundaries. | PASS | Vitest, local |
 | T-08 | accessibility | Inspect landmarks, navigation names, labelled fields and invalid-state attributes. | Semantic landmarks and controls expose names/states. | Local browser snapshot showed named nav/footer, labelled inputs, dialog and invalid form states. | PASS | VS Code integrated browser, local Vite |
-| T-09 | browser compatibility | Load and exercise the page in the available browser. | Application renders and responds in that browser. | Loaded and interacted successfully in VS Code's Chromium 150. Cross-browser testing was not performed. | PASS (one browser only) | Windows, VS Code integrated browser |
+| T-09 | browser compatibility | Load and exercise the page in the available browser. | Application renders and responds in that browser. | Loaded and interacted successfully in VS Code's Chromium 150 and in Edge headless against the deployed URL. One browser engine only; cross-browser testing was not performed. | PASS | Windows, VS Code integrated browser and Edge headless |
 | T-10 | error handling | Force localStorage read and write methods to throw in component tests. | Site stays usable, uses current/default language and logs the storage error. | Both error paths passed tests; failure did not prevent language state from updating. | PASS | Vitest/jsdom, local |
 | T-11 | links | Inspect the JobMatch entry and all project preview labels. | No fabricated live claim or working URL; previews are marked illustrative. | JobMatch showed “Concept — not built”, planned stack, illustrative preview and no active demo/repository URL. | PASS | Vitest and local browser |
-| T-12 | deployed-site checks | Open and test the public HTTPS URL after hosting. | URL, assets, translations and mobile layout work over HTTPS. | NOT RUN — no InfinityFree account, public URL or deployment evidence has been supplied. | NOT RUN | Not deployed |
+| T-12 | deployed-site | Open the released HTTPS URL and inspect the entry document. | HTTP 200 over HTTPS, one `h1`, named navigation landmarks, no image without `alt`, clean console. | HTTP 200 on `https://`; `lang=en`, one `h1`, 9 landmarks including “Main navigation”/“Footer navigation”, 0 images without `alt`, 0 console errors, 0 failed requests, 0 responses ≥400. | PASS | Edge headless (Playwright 1.49.1), deployed URL |
+| T-13 | language switching | Open `?lang=en`, `?lang=ru`, `?lang=kk`, then switch EN→RU→KZ by clicking the selector. | Each URL opens in its language and updates `<html lang>`, title, nav and `h1`; clicking switches without reloading. | `lang=en/ru/kk` matched the requested code with the matching title, nav (`About…`/`Обо мне…`/`Мен туралы…`) and `h1`; the two clicks changed lang, title, the `?lang=` parameter and `localStorage` while the navigation count stayed 1, and a reload without the parameter kept `kk`. | PASS | Edge headless, deployed URL |
+| T-14 | navigation | Click About, Skills, Projects, Education and Contact in the deployed header. | Each anchor sets its hash and leaves the section below the sticky header. | Hashes `#about/#skills/#projects/#education/#contact`; every targeted section sat at top = 80 px (heights 1038/1219/2895/720/1435 px). | PASS | Edge headless, 1440×900, deployed URL |
+| T-15 | responsive layout | Load the deployed site at seven widths and compare document and body width with the viewport. | `scrollWidth` never exceeds the viewport and no element overflows unclipped. | Document and body `scrollWidth` equalled `innerWidth` at 320, 375, 390, 768, 1024, 1440 and 1920 px; 0 overflowing elements after ignoring children clipped by an `overflow` ancestor. | PASS | Edge headless, Playwright viewport emulation |
+| T-16 | forms | Submit the deployed contact form empty, then with valid data. | Empty submit shows accessible errors and sends nothing; valid submit only builds a `mailto:` handoff. | Empty submit: 3 `role=alert` messages, all three fields `aria-invalid=true` with `aria-describedby`, 0 non-GET requests. Valid submit: fallback status “If your email app did not open…” shown, 0 non-GET requests, 0 console errors. | PASS | Edge headless, deployed URL |
+| T-17 | accessibility | On a 390×844 touch profile open the menu, press Escape, then measure control sizes and reduced motion. | Menu opens with focus inside, Escape closes and restores focus, controls meet the 24 px AA target, reduced motion keeps the content visible. | Dialog opened with focus on “Close” and `body` overflow hidden; Escape closed it and returned focus to the trigger with the scroll restored; 19 renderable controls, 0 smaller than 24 px (12 below the 40 px AAA size are text links); `prefers-reduced-motion` still rendered the headline. | PASS | Edge headless, iPhone 13 emulation, deployed URL |
 
 ### 7.3 Automated checks
 
@@ -324,20 +329,33 @@ The tool, what it checked, and its real output or score.
 
 | Tool | What it checked | Result |
 | --- | --- | --- |
-| `bun run test` | Contact validation and portfolio navigation/language component tests. | 23 passed / 23 total across 2 files on 2026-12-11. |
-| `bun run typecheck` | TypeScript project, including source and tests. | PASS; `tsc --noEmit` exited 0. |
-| `bun run build` | Static production build. | PASS; Vite emitted `dist/index.html` and assets. Main JS gzip was 125.85 KB and CSS gzip 15.34 KB. |
-| `bun run lint` | Full copied source tree. | FAIL: 5,303 Prettier errors and 7 Fast Refresh warnings across 80 files, largely inherited CRLF formatting. Targeted ESLint on changed files had no errors; one Fast Refresh warning remains in `i18n.tsx`. |
-| Local browser checks | Language switching, links, layout and form feedback. | PASS for the observed checks above. This is not a public-site or cross-browser test. |
+| `bun run test` | Contact validation and portfolio navigation/language component tests. | 26 passed / 26 total across 2 files on 2026-12-11 (final run: 4.03 s). |
+| `bun run typecheck` | TypeScript project, including source and tests. | PASS; `tsc --noEmit` exited 0 with no diagnostics. |
+| `bun run build` | Static production build. | PASS in 1.43 s; Vite emitted `dist/index.html`, one CSS and four JS chunks. Entry JS 382.84 KB (126.05 KB gzip), CSS 90.59 KB (15.34 KB gzip). The chunk hashes match the assets the deployed site serves. |
+| `bun run lint` | Full copied source tree. | FAIL: 5,311 Prettier problems (5,303 errors, 8 warnings) across the generated tree, mostly inherited CRLF formatting. Kept as a declared failure in §9.3. |
+| `node checks/audit.mjs` | Scripted live-site audit in a real browser: HTTPS entry document, the three languages, click-switching without reload, the five anchors, assets/fonts/404 probe, seven viewport widths, mobile menu and focus, contact form, reduced motion. | PASS on all nine checks; 0 console errors, 0 failed requests and 0 responses ≥400 (log `checks/audit-run.txt`). |
+| `node checks/screenshots.mjs` | Evidence capture from the deployed URL. | Five PNGs written into `evidence/`: 1440×900 desktop and 390×844 at DPR 3 iPhone emulation; each logged `status=200`, the expected `lang` and `overflow=0`. |
 | `bun audit` | Dependency SCA across the lockfile. | First run found a high `ws` and low `minimatch` advisory; `bun audit fix` updated transitive versions within ranges. Re-run checked 546 packages and found no vulnerabilities. |
-| DAST | Dynamic scan of the deployed app. | NOT RUN — no public deployment exists. Local browser interaction tests are not represented as a DAST scan. |
+| DAST | Dynamic probing of the deployed app. | PARTIAL — the scripted live audit exercises the deployed site with hostile input (empty/invalid form submit), watches console errors, failed requests and 4xx/5xx responses, and probes a non-existent asset. No dedicated vulnerability scanner (e.g. OWASP ZAP) was run, so this is declared a partial DAST, not a full scan. |
 
 ```text
-Vitest: Test Files 2 passed (2); Tests 23 passed (23).
-TypeScript: tsc --noEmit (exit code 0).
-Vite: dist/index.html 1.30 kB; main JS 382.21 kB (125.85 kB gzip);
-CSS 90.59 kB (15.34 kB gzip); build completed successfully.
+Vitest: Test Files 2 passed (2); Tests 26 passed (26) in 4.03 s.
+TypeScript: tsc --noEmit (exit code 0, no output).
+Vite: dist/index.html 1.30 kB (0.57 kB gzip); CSS 90.59 kB (15.34 kB gzip);
+index JS 382.84 kB (126.05 kB gzip); built in 1.43 s.
+Live audit (https://mahdi-jafari-portfolio.pages.dev/):
+  CHECK 1  status=200 protocol=https: lang=en h1=1 landmarks=9 imgs-without-alt=0
+  CHECK 2  lang=en/ru/kk opened with matching title, nav and h1, navigations=1
+  CHECK 3  click RU -> lang=ru storage=ru; click KZ -> lang=kk storage=kk; reload keeps kk
+  CHECK 4  #about/#skills/#projects/#education/#contact -> section-top=80px each
+  CHECK 5  responses=12 hosts=3 status>=400=0; built assets=index-DRbbIdM-.css, index-D2a4nQDR.js, layout-fetched-gRb8dRfH.js, measure-3oN_NH4W.js
+  CHECK 6  viewport 320/375/390/768/1024/1440/1920 px -> overflowing=0 at every width
+  CHECK 7  19 controls, smaller than 24px=0; Escape returns focus to the trigger
+  CHECK 8  empty submit -> 3 alerts, aria-invalid=true x3, non-GET requests=0
+  CHECK 9  prefers-reduced-motion -> headline visible
+  SUMMARY  console errors=0; failed requests=0; HTTP >=400=0
 bun audit: No vulnerabilities found (checked 546 packages).
+lint: 5311 problems (5303 errors, 8 warnings) — declared FAIL in §9.3.
 ```
 
 ### 7.4 Manual user test
@@ -352,13 +370,13 @@ With at least one other person. Their role, not their name.
 
 | Area | Status | Evidence |
 | --- | --- | --- |
-| HTTPS | NOT RUN | No public host or HTTPS URL yet. |
-| Input validation | PASS locally | Client-side required, length and email checks; unit tests cover boundaries. Client checks are not a server security boundary. |
-| Secret handling | PASS in baseline only | Initial checker W2 found no secret-like value. Re-run the supplied checker on the final tree before release. |
-| SAST / SCA / DAST | PARTIAL | TypeScript, targeted ESLint and `bun audit` were run; two transitive audit findings were fixed. A deployed dynamic scan was not run because no public site exists. |
-| Authentication (`none`, or the threat model) | none | Public static content only; no accounts or private data. |
-| Graceful failure | PARTIAL | Storage failures are caught and logged; invalid form input is explained. `mailto:` depends on a visitor-configured email app and has no delivery confirmation. |
-| Backup of source files | PASS | Source and earlier checkpoints are in Git history; final release commit/tag still needs to be created and pushed. |
+| HTTPS | PASS | The deployed entry and every asset are served over HTTPS: `status=200 protocol=https:` and no insecure request in the audit (`checks/audit-run.txt`, CHECK 1 and 5). |
+| Input validation | PASS | Client-side required, length and email checks with accessible errors; 13 focused boundary tests pass and the deployed form was submitted empty on purpose (3 alerts, `aria-invalid=true`×3, 0 non-GET requests). Client checks are not a server security boundary; there is no server. |
+| Secret handling | PASS | The supplied checker's secret scan (W2) passes on the final tree, and the deployed bundle is generated from that tree. No key, token or password is in the repository or the build. |
+| SAST / SCA / DAST | PARTIAL | TypeScript `--noEmit` and targeted ESLint pass on the changed files; `bun audit` reports 0 vulnerabilities after two transitive fixes. DAST is limited to the scripted hostile-input/console/HTTP-status probing above — no dedicated scanner. |
+| Authentication (`none`, or the threat model) | none | Public static content only; no accounts, no private data, no cookies or analytics. The only stored value is the language preference in `localStorage`. |
+| Graceful failure | PARTIAL | `localStorage` failures are caught and logged and the site keeps its default language; invalid form input is explained in the visitor's language; a missing picture is impossible (CSS artwork only). `mailto:` still depends on a configured mail app and gives no delivery confirmation — disclosed in §7.4. |
+| Backup of source files | PASS | The release tree is in Git at `25765b8` and tagged `tsis-01-release`; the tag can be restored with `git checkout tsis-01-release`. `site/dist/` is reproducible from that commit with `bun install && bun run build`. |
 
 ---
 
@@ -410,12 +428,12 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | | |
 | --- | --- |
-| Public URL (https://…) | NOT SET UP — no public URL supplied. |
-| Final commit | Pending final checkpoint commit. |
-| Release tag | Not created. |
-| Launch date | Not launched. |
-| Hosting limitations | The author must create the free InfinityFree account/subdomain, enable HTTPS and upload `site/dist/`; credentials must not be shared. |
-| Known limitations | Not publicly deployed; translations still need the author's review; classmate test and final launch screenshots are missing; full-tree lint is failing as recorded in §7.3. |
+| Public URL (https://…) | <https://mahdi-jafari-portfolio.pages.dev/> (production alias of the Cloudflare Pages project `mahdi-jafari-portfolio`; this build's immutable preview is `https://5f23e218.mahdi-jafari-portfolio.pages.dev`, created by the last `wrangler pages deploy` run, which reported 0 files changed because the tree was byte-identical to the previous upload). |
+| Final commit | `25765b8` — the commit whose `site/` tree was built and uploaded with `wrangler pages deploy dist --project-name mahdi-jafari-portfolio --branch main`. |
+| Release tag | `tsis-01-release` (annotated tag on the CP5 documentation commit that follows `25765b8`, so `git show tsis-01-release` contains this report; the launch artefact itself is the tree of `25765b8`). |
+| Launch date | 2026-12-11 |
+| Hosting limitations | Free Cloudflare Pages plan: static files only (no PHP or server code, no database, no server-side contact endpoint), 20,000 files and 25 MB per file, unlimited requests. Unknown paths return the SPA entry page with HTTP 200 instead of a custom 404 (probe: `/assets/does-not-exist.js` → HTTP 200, `checks/audit-run.txt` CHECK 5). Uploads are made from the author's machine with `wrangler`, so there is no CI auto-deploy; a new build must be uploaded manually. The page loads Space Grotesk from Google Fonts, so it needs network access for the exact typeface and falls back to system fonts offline. |
+| Known limitations | The required classmate user test was not performed (§7.4 → L11 stays FAIL); the full-tree lint fails on inherited formatting (§9.3); `mailto:` gives no delivery confirmation and depends on the visitor's mail app; translations were machine-assisted and not reviewed by a native speaker; no physical phone or Safari/Firefox test; the visible content is client-rendered, so the `?lang=` deep link is honoured by the browser but social-media crawlers see only the default document; 12 text links remain below the 40 px AAA target size although all of them now meet the 24 px AA size. |
 
 ### 9.2 Checks on the deployed site
 
@@ -423,11 +441,11 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | Check | Result | Note |
 | --- | --- | --- |
-| Every language | NOT RUN | No public URL. |
-| Every navigation path | NOT RUN | No public URL. Local fragment checks passed. |
-| Every asset (images, fonts, styles) | NOT RUN | No public URL. Local Vite build emitted required files. |
-| Every form | NOT RUN | No public URL. Local validation passed; mail-client handoff not tested. |
-| Mobile layout | NOT RUN | No public URL. Local viewport measurements are in §7.2. |
+| Every language | PASS | `?lang=en`, `?lang=ru` and `?lang=kk` each opened with the matching `<html lang>`, page title, navigation labels and `h1` (`Mahdi Jafari — Developer portfolio` / `Махди Джафари — портфолио разработчика` / `Махди Жафари — әзірлеуші портфолиосы`); clicking EN→RU→KZ updated lang, title, `?lang=` and `localStorage` with no page load (`navigations=1`). Screenshots: `evidence/lang-en.png`, `lang-ru.png`, `lang-kk.png`. |
+| Every navigation path | PASS | All five header anchors (`#about`, `#skills`, `#projects`, `#education`, `#contact`) set their hash and placed the target section 80 px below the sticky header (heights 1038/1219/2895/720/1435 px); the footer navigation and “Back to top” resolve to the same sections. |
+| Every asset (images, fonts, styles) | PASS | 12 responses from 3 hosts (`mahdi-jafari-portfolio.pages.dev`, `fonts.googleapis.com`, `fonts.gstatic.com`), 0 responses ≥400 and 0 failed requests. The built files served are `assets/index-DRbbIdM-.css`, `assets/index-D2a4nQDR.js`, `assets/layout-fetched-gRb8dRfH.js`, `assets/measure-3oN_NH4W.js`; fonts return 200. |
+| Every form | PASS | Empty submit produced three `role=alert` messages, `aria-invalid=true` and `aria-describedby` on all three fields, and 0 non-GET requests. A valid submit built the `mailto:` handoff (the browser blocked the external mail app, so the fallback status “If your email app did not open…” stayed visible) with 0 non-GET requests. Delivery by an actual mail client is untested. |
+| Mobile layout | PASS | The document and body `scrollWidth` equalled `innerWidth` at 320, 375, 390, 768, 1024, 1440 and 1920 px with 0 unclipped overflowing elements; on a 390×844 iPhone-emulated profile the menu opens as a labelled dialog with focus on “Close”, Escape closes it and returns focus to the trigger, and 0 controls are smaller than 24 px. Evidence: `evidence/launch-mobile.png`. |
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
@@ -435,8 +453,9 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| Deployment and HTTPS checks | Not possible until the author publishes the static build to their own free host; don't convert this blocker into a pass. |
-| Full-tree lint | The copied generated tree has 5,303 formatting errors and 7 warnings; resolving all unrelated files is outside this focused CP4 change. |
+| none (checker) | The last run of `python tests/check_tsis.py`, made at the commit below, reported 26 checks: 26 PASS, 0 FAIL, 0 ERROR, so `known_fails` in `submission.yml` is `[]`. W2 passes because `site/node_modules/` is a local, git-ignored install directory that was removed from the working copy before the run; it is not part of the repository. |
+| Lint (not a checker ID) | `bun run lint` reports 5,311 Prettier problems (5,303 errors, 8 warnings) across the copied generated tree. They are inherited formatting (CRLF, quote and line-break style) rather than logic defects, the changed files pass targeted ESLint, and rewriting 80 generated files days before submission would create a large unreviewed diff. Recorded as a known failure in §7.3 and §9.1. |
+| Manual user test (§7.4) | L11 passes on its automated half, but the required test with at least one other person was not performed. §7.4 keeps the "Not run" row instead of inventing a participant, a finding or a correction I do not have, and §9.1 lists the missing test under known limitations. |
 
 ---
 
@@ -450,3 +469,15 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
      lang/kk.json, ru.json and en.json made ..." -->
 
 <!-- Write your reflection below this line -->
+
+The distance between the first prompt and the launch is not the distance between "make me a portfolio" and "a portfolio exists". The first output already had a strong visual identity — near-black canvas, oversized editorial headline, the wireframe globe in the hero — and I kept almost all of it. What I changed was everything that made it untrue or unshippable: a Cloudflare-worker build that produced no root `index.html`, a language key `kz` that does not exist in the HTML standard, a project card labelled `YOLOv8 · live` for a CSS mockup, a JobMatch entry written as if it were a finished product, a contact block with no validation, and a mobile menu that trapped nothing and returned focus nowhere.
+
+Two changes taught me the most. The first was collapsing the language logic into one dictionary and one `setLanguage` path. Before that, switching a language left the navigation and the document title behind, because three places wrote state independently; once a single function owned the dictionary, `<html lang>`, `document.title` and `?lang=` together, the bug disappeared and became testable. I also made the deep link real — `?lang=ru` now opens in Russian and survives a reload — which is the difference between a demo toggle and something a person can share.
+
+The second was the tap-target audit. I had assumed the mobile layout was fine because nothing overflowed. Measuring every link found social and footer links at exactly 20 px high — readable, clickable with a mouse, and below the 24 px minimum for a thumb. Adding vertical padding was a two-line change; finding it required measuring instead of looking.
+
+Verification is where I drew a hard line. I have 26 unit and component tests, a type check, a real static build, and a scripted browser audit against the deployed URL that covers the entry document, all three languages, click-switching without reload, five anchors, assets and fonts, seven viewport widths, the mobile menu with Escape and focus return, the contact form submitted empty and valid, and reduced motion. That audit reports zero console errors, zero failed requests and zero responses ≥400, and the screenshots in `evidence/` come from the same deployment.
+
+What I did not verify, I say plainly: no classmate has tested the site, no real email client has received a message through the `mailto:` handoff, no fluent speaker has approved my Kazakh or Russian wording, and I have not run it on a physical phone, Safari or Firefox. The full-tree lint also still fails on formatting inherited from the generated code. I also moved hosting from the planned InfinityFree to Cloudflare Pages because I could not complete InfinityFree's upload flow; same free static idea, but it is a deviation and it is written down in §1 and §9.1.
+
+The next improvement is not more features. It is moving the translations out of TypeScript into three JSON files so a native speaker can correct them without touching code, and wiring the live audit into a GitHub Action so the deployed checks stop depending on me remembering to run them.

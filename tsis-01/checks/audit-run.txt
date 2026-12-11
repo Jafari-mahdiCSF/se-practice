@@ -1,0 +1,43 @@
+[CHECK 1] entry url=https://mahdi-jafari-portfolio.pages.dev/ status=200 protocol=https:
+[CHECK 1] lang=en title="Mahdi Jafari — Developer portfolio" h1=1 storage=null
+[CHECK 1] nav labels=["Main navigation","Footer navigation"] landmarks=9 imgs=0 imgs-without-alt=0
+[CHECK 2] ?lang=en -> html lang=en nav=["About","Skills","Projects"] url=https://mahdi-jafari-portfolio.pages.dev/?lang=en
+[CHECK 2] ?lang=en -> title="Mahdi Jafari — Developer portfolio" h1="Building digital experiences that solve real problems." navigations=1
+[CHECK 2] ?lang=ru -> html lang=ru nav=["Обо мне","Навыки","Проекты"] url=https://mahdi-jafari-portfolio.pages.dev/?lang=ru
+[CHECK 2] ?lang=ru -> title="Махди Джафари — портфолио разработчика" h1="Создаю цифровые продукты, которые решают реальные задачи." navigations=1
+[CHECK 2] ?lang=kk -> html lang=kk nav=["Мен туралы","Дағдылар","Жобалар"] url=https://mahdi-jafari-portfolio.pages.dev/?lang=kk
+[CHECK 2] ?lang=kk -> title="Махди Жафари — әзірлеуші портфолиосы" h1="Нақты мәселелерді шешетін цифрлық өнімдер жасаймын." navigations=1
+[CHECK 3] click RU: lang=ru url=https://mahdi-jafari-portfolio.pages.dev/?lang=ru storage=ru navigations=1->1
+[CHECK 3] click KZ: lang=kk url=https://mahdi-jafari-portfolio.pages.dev/?lang=kk storage=kk navigations=1
+[CHECK 3] RU h1="Создаю цифровые продукты, которые решают" KK h1="Нақты мәселелерді шешетін цифрлық өнімде"
+[CHECK 3] reload without ?lang keeps lang=kk storage=kk
+[CHECK 4] #about -> hash=#about section-top=80px height=1038px
+[CHECK 4] #skills -> hash=#skills section-top=80px height=1219px
+[CHECK 4] #projects -> hash=#projects section-top=80px height=2895px
+[CHECK 4] #education -> hash=#education section-top=80px height=720px
+[CHECK 4] #contact -> hash=#contact section-top=80px height=1435px
+[CHECK 5] responses=12 hosts={"mahdi-jafari-portfolio.pages.dev":5,"fonts.googleapis.com":1,"fonts.gstatic.com":6} status>=400=0 []
+[CHECK 5] missing asset /assets/does-not-exist.js -> HTTP 200
+[CHECK 5] google fonts css probe -> HTTP 200
+[CHECK 5] built assets=["https://mahdi-jafari-portfolio.pages.dev/assets/index-DRbbIdM-.css","https://mahdi-jafari-portfolio.pages.dev/assets/index-D2a4nQDR.js","https://mahdi-jafari-portfolio.pages.dev/assets/layout-fetched-gRb8dRfH.js","https://mahdi-jafari-portfolio.pages.dev/assets/measure-3oN_NH4W.js"]
+[CHECK 6] viewport=320px doc-scrollWidth=320 body-scrollWidth=320 overflowing=0 []
+[CHECK 6] viewport=375px doc-scrollWidth=375 body-scrollWidth=375 overflowing=0 []
+[CHECK 6] viewport=390px doc-scrollWidth=390 body-scrollWidth=390 overflowing=0 []
+[CHECK 6] viewport=768px doc-scrollWidth=768 body-scrollWidth=768 overflowing=0 []
+[CHECK 6] viewport=1024px doc-scrollWidth=1024 body-scrollWidth=1024 overflowing=0 []
+[CHECK 6] viewport=1440px doc-scrollWidth=1440 body-scrollWidth=1440 overflowing=0 []
+[CHECK 6] viewport=1920px doc-scrollWidth=1920 body-scrollWidth=1920 overflowing=0 []
+[CHECK 7] menu trigger 40x40px; open dialog=true items=5 focus=Close body-overflow=hidden
+[CHECK 7] after Escape: dialog=false focus-back-on-trigger=true body-overflow=""
+[CHECK 7] renderable controls on mobile=19; smaller than 40px=12 [{"label":"MAHDI.JAFARI","where":"header","w":101,"h":24},{"label":"GitHub","where":"main","w":66,"h":28},{"label":"LinkedIn","where":"main","w":76,"h":28},{"label":"mahdijafari.dev@gmai","where":"main","w":239,"h":36},{"label":"GitHub","where":"main","w":79,"h":36},{"label":"LinkedIn","where":"main","w":92,"h":36},{"label":"About","where":"footer","w":42,"h":28},{"label":"Skills","where":"footer","w":34,"h":28}]
+[CHECK 7] smaller than 24px (WCAG 2.5.8 AA)=0 []
+[CHECK 8] empty submit: alerts=3 ["Enter your name.","Enter a valid email address.","Enter a message."]
+[CHECK 8] aria-invalid=["true","true","true"] aria-describedby=["contact-name-error","contact-email-error","contact-message-error"] non-GET requests=0
+[CHECK 8] valid submit -> {"href":"https://mahdi-jafari-portfolio.pages.dev/?lang=en#contact","status":"If your email app did not open, use the email link below.","stillRendered":true}
+[CHECK 8] non-GET requests after valid submit=0 console errors=0 []
+[CHECK 9] reduced motion: media=true headline-visible=true text="Building digital experiences that solve real problems."
+[SUMMARY] console errors=0 []
+[SUMMARY] failed requests=0 []
+[SUMMARY] HTTP >=400=0 []
+
+--- audit finished ---
