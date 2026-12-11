@@ -1,0 +1,23 @@
+@startuml
+component "index.html" as HTML
+component "app.js (UI wiring)" as App
+component "rooms.js (catalog)" as Rooms
+component "filter.js (F1, F2)" as Filter
+component "availability.js (time parsing and messages)" as Availability
+component "booking.js (AC rules and room check)" as Booking
+component "booking.test.js" as Regression
+component "catalog.test.js" as FeatureTests
+
+HTML --> App : loads
+App --> Rooms : ROOMS and EQUIPMENT
+App --> Filter : filterRooms
+App --> Availability : parse, format and decide
+Availability --> Booking : checkRoom
+Regression --> Booking : canBook regression
+FeatureTests --> Booking : canBook and checkRoom
+FeatureTests --> Filter : filterRooms
+note right of Booking
+  Receives the catalog as an argument;
+  it does not import or own room data.
+end note
+@enduml

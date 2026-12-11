@@ -1,0 +1,23 @@
+@startuml
+component "index.html" as HTML
+component "app.js" as App
+component "data.js" as Data
+component "availability.js" as Availability
+component "booking.js" as Booking
+component "booking.test.js" as Tests
+
+HTML --> App : loads page wiring
+App --> Data : ROOMS and SAMPLE_BOOKINGS
+App --> Availability : parse, format and decide
+Availability --> Booking : canBook
+Tests --> Booking : regression rules
+note right of Availability
+  Parses time values and owns
+  result explanations; repeats
+  some booking-rule messaging.
+end note
+note right of Data
+  Room records and bookings are
+  split into separate collections.
+end note
+@enduml

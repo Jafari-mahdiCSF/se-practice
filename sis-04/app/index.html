@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Smart Campus - Room Availability</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page">
+    <header class="page-head">
+      <p class="eyebrow">SMART CAMPUS · ROOM FINDER</p>
+      <h1>Find a room that works</h1>
+      <p class="lede">Filter fictional campus rooms by capacity and equipment, then check a time window.
+        Nothing is booked or saved.</p>
+    </header>
+
+    <section class="panel" aria-labelledby="filters-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">01 / YOUR REQUIREMENTS</p>
+          <h2 id="filters-title">Find a matching room</h2>
+        </div>
+        <span class="tag">Fictional sample data</span>
+      </div>
+
+      <div class="filter-grid">
+        <div class="field">
+          <label for="attendees">People attending</label>
+          <input id="attendees" type="number" min="1" value="10" inputmode="numeric" />
+        </div>
+        <fieldset class="equipment-field">
+          <legend>Equipment needed</legend>
+          <div id="equipment-options" class="equipment-options"></div>
+        </fieldset>
+      </div>
+
+      <div class="field room-field">
+        <label for="room">Matching rooms <span id="match-count" class="muted"></span></label>
+        <select id="room"></select>
+        <p id="room-status" class="hint"></p>
+      </div>
+      <p id="empty-state" class="empty-state" role="status" hidden>
+        No rooms match those requirements. Try fewer attendees or remove an equipment filter.
+      </p>
+    </section>
+
+    <section class="panel" aria-labelledby="check-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">02 / AVAILABILITY</p>
+          <h2 id="check-title">Check a time window</h2>
+        </div>
+      </div>
+
+      <div class="times">
+        <div class="field">
+          <label for="now">Current time</label>
+          <input id="now" type="time" />
+        </div>
+        <div class="field">
+          <label for="start">Start</label>
+          <input id="start" type="time" value="13:00" />
+        </div>
+        <div class="field">
+          <label for="end">End</label>
+          <input id="end" type="time" value="14:00" />
+          <label class="check" for="end-of-day">
+            <input id="end-of-day" type="checkbox" /> ends at 24:00
+          </label>
+        </div>
+      </div>
+
+      <button id="check" type="button">Check availability</button>
+      <div id="result" class="result" data-state="idle" role="status" aria-live="polite">
+        <p class="result-head">Choose a room and time</p>
+        <p class="result-detail">Your availability result will appear here.</p>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="bookings-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">03 / ROOM DETAILS</p>
+          <h2 id="bookings-title">Bookings for <span id="room-label"></span></h2>
+        </div>
+      </div>
+      <ul id="bookings" class="bookings"></ul>
+      <p id="data-status" class="hint"></p>
+    </section>
+  </main>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

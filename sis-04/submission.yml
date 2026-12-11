@@ -1,0 +1,61 @@
+# SIS #04 — the declaration. FACTS ONLY: every explanation stays in report.md.
+#
+# Fill this in LAST, after your final run of the checker, then validate it:
+#     python tests/check_sis.py
+#     python tests/validate_submission.py
+#
+# Your checker numbers are re-run by the instructor at the head of your pull request.
+# Numbers that do not match what that commit produces cost the whole workflow criterion.
+# A FAIL you report honestly — here and under known_fails — costs nothing extra.
+#
+# Format rules: two spaces for indentation, never tabs. Leave the keys exactly as they are.
+
+schema: 1
+assignment: "sis-04"            # do not edit
+
+student:
+  name: Mahdi Jafari
+  student_id: 24B032230
+  group: CSCI-2208
+  github: Jafari-mahdiCSF
+
+assistant:
+  tool: "Cursor; Copilot SDK in VS Code"
+  model: "Grok 4.7; not displayed"
+
+project:
+  start_from: week-08
+  baseline_commit: fcae86c
+  language: js
+  vitest: 5.1.0
+
+counts:
+  rooms: 5
+  tests_original: 19
+  tests_final: 31
+  risks: 4
+  exchanges: 3
+
+checker:
+  pass: 32
+  fail: 1
+  error: 0
+  commit: 6647aa6
+  known_fails: [L10]
+
+review_findings:
+  # Three or more. One line each, and each one names what it is about: an F-rule (F1-F5),
+  # an AC (AC1-AC6), a boundary test (B1-B6), INT, or a file.
+  # Worthless:        "The refactoring improved the code"
+  # Worth everything: "F2: the assistant's filter used equipment.some(), so a room with only a projector
+  #                    matched projector + whiteboard; the F2 test caught it"
+  - "F2: filterRooms uses every selected equipment item, so a room missing one requested item does not match."
+  - "F5: checkRoom reads the chosen room's bookings; switch-a and switch-b show different results at identical times."
+  - "AC5: canBook remains Boolean and the regression test confirms availability checks do not mutate bookings."
+  - "INT: the fixed-catalog test filters rooms and checks availability on the selected returned room."
+
+honesty:
+  baseline_unchanged: yes
+  runs_unedited: yes
+  no_invented_metrics: yes
+  ai_usage_disclosed: yes
