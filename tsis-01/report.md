@@ -108,7 +108,7 @@ is optional: a question you asked me, and the answer, if any.
 | CP2 Design | 2026-12-11 | `6173b21` | None | Added source diagrams and desktop/mobile wireframes based on the verified component layout and the author's original design prompt. |
 | CP3 Prototype | 2026-12-11 | `249d91a` | None | Copied the 91 tracked files from the original first-output source commit unchanged into `site/`; later refinements will be separate commits. |
 | CP4 Quality | 2026-12-11 | `9a5fa80` | None | Implemented a static Vite entry, accessible mobile-menu behavior, `kk` language metadata with `?lang=` deep links, translated client-side contact validation and truthful illustrative project labels; 26 unit/component tests pass. |
-| CP5 Launch | 2026-12-11 | `fe482bd` | None | Built `site/dist/`, deployed it to Cloudflare Pages, ran the scripted live-site checks and captured the evidence screenshots from the deployed URL; report §9 and `submission.yml` completed. The release tag `tsis-01-release` points at the documentation commit that follows it. |
+| CP5 Launch | 2026-12-11 | `cb75806` | None | Built `site/dist/`, deployed it to Cloudflare Pages, ran the scripted live-site checks and captured the evidence screenshots from the deployed URL; report §9 and `submission.yml` completed. The checkpoint work is three commits: `fe482bd` and `25765b8` (24 px link targets), then `cb75806` (evidence, disclosure, report). The release tag `tsis-01-release` is an annotated tag on `25765b8`, the tree that was built and uploaded. |
 
 ---
 
